@@ -1,0 +1,117 @@
+<!doctype html><body style="margin:0"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const CFG=window.CFG;const W=CFG.cell[0],H=CFG.cell[1];
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(W*4,H*2);r.setClearColor(0x000000,0);r.setPixelRatio(1);
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=0.9;
+document.body.append(r.domElement);
+const pm=new THREE.PMREMGenerator(r);const env=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const load=(f)=>new Promise(res=>new GLTFLoader().load(f,g=>{let m;g.scene.traverse(o=>{if(o.isMesh)m=o});m.geometry.computeVertexNormals();res(m.geometry)}));
+const C=(h)=>new THREE.Color(h);
+const steel=()=>new THREE.MeshStandardMaterial({color:0x9097a0,metalness:0.85,roughness:0.38,envMap:env,envMapIntensity:1.0});
+function paintBody(geo,kind){
+  geo.computeBoundingBox();const bb=geo.boundingBox,hh=bb.max.y-bb.min.y;const pos=geo.attributes.position,nor=geo.attributes.normal;
+  const col=new Float32Array(pos.count*3);
+  const P={cloth:{top:0x8a7650,mid:0x6a5a40,boot:0x4b3524,belt:0x3a2a1c},leather:{top:0x6b4a2c,mid:0x4e3a28,boot:0x3a281a,belt:0x2c2016},plate:{top:0x7c838c,mid:0x727982,boot:0x6a717a,belt:0x5a4a3a},robe:{top:0x7a2f2a,mid:0x7a2f2a,boot:0x4b3524,belt:0x3a2a1c}}[kind];
+  const skin=C(0xd9a98a);
+  for(let i=0;i<pos.count;i++){
+    const x=pos.getX(i),y=pos.getY(i);const ny=(y-bb.min.y)/hh;
+    let c=C(P.top);
+    if(ny<0.13)c=C(P.boot);else if(ny<(kind==='cloth'?0.36:0.46)&&kind!=='robe')c=C(P.mid);
+    if(kind==='robe'&&ny<0.03)c=C(P.boot);
+    if(Math.abs(x)>0.55&&ny>0.5&&ny<0.9)c=skin;
+    if(ny>({cloth:0.855,leather:0.87,plate:0.885,robe:0.875})[kind])c=skin;
+    col.set([c.r,c.g,c.b],i*3);
+  }
+  geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+}
+
+function makeHair(geo,spec){
+  const bbx=geo.boundingBox,hh=bbx.max.y-bbx.min.y;const pos=geo.attributes.position,nor=geo.attributes.normal;
+  const idx=geo.index?Array.from(geo.index.array):Array.from({length:pos.count},(_,i)=>i);
+  // Kopfmitte (z) aus den Punkten oberhalb von 0.9
+  let zs=0,n=0;for(let i=0;i<pos.count;i++){if((pos.getY(i)-bbx.min.y)/hh>0.92){zs+=pos.getZ(i);n++}}const zc=zs/n;
+  const P=[],N=[];const off=spec.off||0.02;
+  for(let t=0;t<idx.length;t+=3){
+    let cy=0,cz=0,ok=true;
+    for(let k=0;k<3;k++){cy+=(pos.getY(idx[t+k])-bbx.min.y)/hh/3;cz+=pos.getZ(idx[t+k])/3}
+    const top=cy>(spec.top||0.955),back=cy>(spec.low||0.915)&&cz<zc-(spec.back||0.015);
+    if(!(top||back))continue;
+    for(let k=0;k<3;k++){const i=idx[t+k];P.push(pos.getX(i)+nor.getX(i)*off,pos.getY(i)+nor.getY(i)*off,pos.getZ(i)+nor.getZ(i)*off);N.push(nor.getX(i),nor.getY(i),nor.getZ(i))}
+  }
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));
+  const mat=new THREE.MeshStandardMaterial({color:spec.color||0x4a3424,roughness:0.8,metalness:0,side:THREE.DoubleSide});
+  const grp=new THREE.Group();grp.add(new THREE.Mesh(g,mat));
+  if(spec.long){ // langes Haar: abgeflachte Masse hinter Kopf und Nacken bis zu den Schulterblättern
+    const sph=new THREE.SphereGeometry(1,24,18);
+    const m=new THREE.Mesh(sph,mat);const top=bbx.max.y,len=spec.long;
+    m.scale.set(spec.width||0.15,len/2,spec.depth||0.075);
+    m.position.set(0,top-len/2+0.02,zc-(spec.behind||0.085));grp.add(m);
+  }
+  return grp;
+}
+function extremes(geo){ // Hände: äußerste Punkte links/rechts
+  const pos=geo.attributes.position;let minx=1e9,maxx=-1e9;for(let i=0;i<pos.count;i++){minx=Math.min(minx,pos.getX(i));maxx=Math.max(maxx,pos.getX(i))}
+  const acc=(sel)=>{let s=new THREE.Vector3(),n=0;for(let i=0;i<pos.count;i++){const x=pos.getX(i);if(sel(x)){s.add(new THREE.Vector3(x,pos.getY(i),pos.getZ(i)));n++}}return s.multiplyScalar(1/n)};
+  return {right:acc(x=>x<minx+0.10),left:acc(x=>x>maxx-0.10)};
+}
+const body=await load(CFG.body.file);if(CFG.body.rotY){body.rotateY(CFG.body.rotY*Math.PI/180);body.computeVertexNormals()}paintBody(body,CFG.body.kind);
+const bm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:CFG.body.kind==='plate'?0.5:0.85,metalness:CFG.body.kind==='plate'?0.45:0,envMap:env,envMapIntensity:CFG.body.kind==='plate'?1:0.35});
+const bodyMesh=new THREE.Mesh(body,bm);
+const bodyGroup=new THREE.Group();bodyGroup.add(bodyMesh);
+if(CFG.body.hair){const hg=makeHair(body,CFG.body.hair);bodyGroup.add(hg)}
+const bb=body.boundingBox;const hh=bb.max.y-bb.min.y;bodyGroup.position.y=-bb.min.y;
+const hands=extremes(body);hands.right.y-=bb.min.y;hands.left.y-=bb.min.y;
+window.INFO={hh,hands:{right:hands.right.toArray(),left:hands.left.toArray()},headTop:hh};
+const items=[];
+for(const it of CFG.items||[]){
+  const g=await load(it.file);let cutBox=null;
+  if(it.cutZ!==undefined){const pos=g.attributes.position;const idx=g.index?Array.from(g.index.array):Array.from({length:pos.count},(_,i)=>i);const keep=[];
+    for(let t=0;t<idx.length;t+=3){const z=Math.max(pos.getZ(idx[t]),pos.getZ(idx[t+1]),pos.getZ(idx[t+2]));if(z>=it.cutZ)keep.push(idx[t],idx[t+1],idx[t+2])}
+    g.setIndex(keep);g.computeVertexNormals();cutBox=new THREE.Box3();for(const i of keep)cutBox.expandByPoint(new THREE.Vector3(pos.getX(i),pos.getY(i),pos.getZ(i)))}
+  g.computeBoundingBox();const b=cutBox||g.boundingBox;const c=b.getCenter(new THREE.Vector3());if(it.anchorBack)c.z=b.min.z;
+  const m=new THREE.Mesh(g,steel());
+  const pivot=new THREE.Group();pivot.add(m);
+  // Modell: Mittelpunkt auf Ursprung, dann Pivot (Griffpunkt) in lokalen Einheiten
+  m.position.sub(c);
+  const grip=new THREE.Vector3(...(it.pivot||[0,0,0]));m.position.sub(grip);if(it.flip)pivot.rotation.z=Math.PI;
+  const holder=new THREE.Group();holder.add(pivot);
+  holder.scale.setScalar(it.scale);
+  const e=it.euler||[0,0,0];holder.rotation.set(e[0]*Math.PI/180,e[1]*Math.PI/180,e[2]*Math.PI/180,'YXZ');
+  let p=it.at;if(typeof p==='string'){const h=hands[p];p=[h.x+(it.dx||0),h.y+(it.dy||0),h.z+(it.dz||0)]}
+  holder.position.set(...p);
+  items.push({key:it.key,holder,b:{size:b.getSize(new THREE.Vector3()).toArray(),center:c.toArray()}});
+}
+window.INFO.items=items.map(i=>({key:i.key,size:i.b.size,center:i.b.center}));
+const scene=new THREE.Scene();scene.environment=env;
+const hemi=new THREE.HemisphereLight(0xfff2dd,0x5a4a3a,0.9);scene.add(hemi);
+const key=new THREE.DirectionalLight(0xfff0dd,2.6);key.position.set(-2.5,4,3.2);scene.add(key);
+const rim=new THREE.DirectionalLight(0xbfd0ff,0.6);rim.position.set(2,2,-3);scene.add(rim);
+const root=new THREE.Group();scene.add(root);
+const half=CFG.half||1.3;const asp=W/H;
+const cam=new THREE.OrthographicCamera(-half*asp,half*asp,half,-half,0.1,60);
+const el=30*Math.PI/180;const ty=hh*0.5+(CFG.ty||0);
+cam.position.set(0,ty+Math.sin(el)*12,Math.cos(el)*12);cam.lookAt(0,ty,0);
+r.setScissorTest(true);
+function pass(objs,occluder){
+  root.clear();
+  const occ=occluder?new THREE.Mesh(body,new THREE.MeshBasicMaterial({colorWrite:false})):null;
+  if(occ){occ.position.y=-bb.min.y;occ.renderOrder=-1;root.add(occ)}
+  for(const o of objs)root.add(o);
+  r.setClearColor(0,0);r.clear();
+  for(let d=0;d<8;d++){
+    root.rotation.y=-d*Math.PI/4;
+    const vx=(d%4)*W,vy=(1-Math.floor(d/4))*H;
+    r.setViewport(vx,vy,W,H);r.setScissor(vx,vy,W,H);r.render(scene,cam);
+  }
+  return r.domElement.toDataURL('image/png');
+}
+window.OUT={};
+window.OUT.body=pass([bodyGroup],false);
+for(const it of items){window.OUT[it.key]=pass([it.holder],true)}
+window.OUT.combo=(()=>{ // Vorschau: alles zusammen
+  return pass([bodyGroup,...items.map(i=>i.holder)],false)})();
+window.done=true;
+</script>

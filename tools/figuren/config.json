@@ -1,0 +1,161 @@
+{
+  "cell": [
+    352,
+    440
+  ],
+  "half": 1.3,
+  "bodies": {
+    "cloth": {
+      "file": "/assets/3d-quellen/koerper_cloth.glb",
+      "kind": "cloth",
+      "hair": {
+        "color": 4863012
+      }
+    },
+    "leather": {
+      "file": "/assets/3d-quellen/koerper_leather.glb",
+      "kind": "leather",
+      "hair": {
+        "color": 4863012
+      }
+    },
+    "plate": {
+      "file": "/assets/3d-quellen/koerper_plate.glb",
+      "kind": "plate",
+      "hair": {
+        "color": 4863012
+      }
+    },
+    "robe": {
+      "file": "/assets/3d-quellen/koerper_robe.glb",
+      "kind": "robe",
+      "hair": {
+        "color": 4863012
+      }
+    },
+    "f_cloth": {
+      "file": "/assets/3d-quellen/frau_cloth.glb",
+      "kind": "cloth",
+      "hair": {
+        "color": 5913122,
+        "long": 0.3,
+        "width": 0.105,
+        "depth": 0.055,
+        "behind": 0.055
+      }
+    },
+    "f_leather": {
+      "file": "/assets/3d-quellen/frau_leather.glb",
+      "kind": "leather",
+      "hair": {
+        "color": 5913122,
+        "long": 0.3,
+        "width": 0.105,
+        "depth": 0.055,
+        "behind": 0.055
+      },
+      "rotY": -90
+    },
+    "f_plate": {
+      "file": "/assets/3d-quellen/frau_plate.glb",
+      "kind": "plate",
+      "hair": {
+        "color": 5913122,
+        "long": 0.3,
+        "width": 0.105,
+        "depth": 0.055,
+        "behind": 0.055
+      }
+    },
+    "f_robe": {
+      "file": "/assets/3d-quellen/frau_robe.glb",
+      "kind": "robe",
+      "hair": {
+        "color": 5913122,
+        "long": 0.3,
+        "width": 0.105,
+        "depth": 0.055,
+        "behind": 0.055
+      }
+    }
+  },
+  "items": [
+    {
+      "key": "shield",
+      "file": "/assets/3d-quellen/schild.glb",
+      "scale": 0.5,
+      "cutZ": 0.18,
+      "at": "left",
+      "dx": 0.015,
+      "dy": 0.0,
+      "dz": 0.01,
+      "euler": [
+        0,
+        35,
+        -25
+      ],
+      "anchorBack": true
+    },
+    {
+      "key": "sword_large",
+      "file": "/assets/3d-quellen/schwert_lang.glb",
+      "scale": 0.5,
+      "at": "right",
+      "pivot": [
+        0,
+        0.8,
+        0
+      ],
+      "euler": [
+        18,
+        0,
+        -9
+      ],
+      "flip": true
+    },
+    {
+      "key": "sword_small",
+      "file": "/assets/3d-quellen/schwert_kurz.glb",
+      "scale": 0.4,
+      "at": "right",
+      "pivot": [
+        0,
+        -0.8,
+        0
+      ],
+      "flip": false,
+      "euler": [
+        18,
+        0,
+        -9
+      ]
+    },
+    {
+      "key": "dagger",
+      "file": "/assets/3d-quellen/dolch.glb",
+      "scale": 0.22,
+      "at": "right",
+      "pivot": [
+        0,
+        0.8,
+        0
+      ],
+      "euler": [
+        18,
+        0,
+        -9
+      ],
+      "flip": true
+    },
+    {
+      "key": "helm",
+      "file": "/assets/3d-quellen/helm_hoerner.glb",
+      "scale": 0.275,
+      "at": [
+        0,
+        1.875,
+        0.02
+      ]
+    }
+  ]
+}

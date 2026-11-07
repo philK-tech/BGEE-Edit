@@ -1,0 +1,94 @@
+{
+ "bodies": {
+  "cloth": {
+   "file": "body_cloth.webp"
+  },
+  "leather": {
+   "file": "body_leather.webp"
+  },
+  "plate": {
+   "file": "body_plate.webp"
+  },
+  "robe": {
+   "file": "body_robe.webp"
+  },
+  "f_cloth": {
+   "file": "body_f_cloth.webp"
+  },
+  "f_leather": {
+   "file": "body_f_leather.webp"
+  },
+  "f_plate": {
+   "file": "body_f_plate.webp"
+  },
+  "f_robe": {
+   "file": "body_f_robe.webp"
+  }
+ },
+ "layers": {
+  "shield": {
+   "byBody": {
+    "cloth": "layer_shield_cloth.webp",
+    "leather": "layer_shield_leather.webp",
+    "plate": "layer_shield_plate.webp",
+    "robe": "layer_shield_robe.webp",
+    "f_cloth": "layer_shield_f_cloth.webp",
+    "f_leather": "layer_shield_f_leather.webp",
+    "f_plate": "layer_shield_f_plate.webp",
+    "f_robe": "layer_shield_f_robe.webp"
+   }
+  },
+  "sword_large": {
+   "byBody": {
+    "cloth": "layer_sword_large_cloth.webp",
+    "leather": "layer_sword_large_leather.webp",
+    "plate": "layer_sword_large_plate.webp",
+    "robe": "layer_sword_large_robe.webp",
+    "f_cloth": "layer_sword_large_f_cloth.webp",
+    "f_leather": "layer_sword_large_f_leather.webp",
+    "f_plate": "layer_sword_large_f_plate.webp",
+    "f_robe": "layer_sword_large_f_robe.webp"
+   }
+  },
+  "sword_small": {
+   "byBody": {
+    "cloth": "layer_sword_small_cloth.webp",
+    "leather": "layer_sword_small_leather.webp",
+    "plate": "layer_sword_small_plate.webp",
+    "robe": "layer_sword_small_robe.webp",
+    "f_cloth": "layer_sword_small_f_cloth.webp",
+    "f_leather": "layer_sword_small_f_leather.webp",
+    "f_plate": "layer_sword_small_f_plate.webp",
+    "f_robe": "layer_sword_small_f_robe.webp"
+   }
+  },
+  "dagger": {
+   "byBody": {
+    "cloth": "layer_dagger_cloth.webp",
+    "leather": "layer_dagger_leather.webp",
+    "plate": "layer_dagger_plate.webp",
+    "robe": "layer_dagger_robe.webp",
+    "f_cloth": "layer_dagger_f_cloth.webp",
+    "f_leather": "layer_dagger_f_leather.webp",
+    "f_plate": "layer_dagger_f_plate.webp",
+    "f_robe": "layer_dagger_f_robe.webp"
+   }
+  },
+  "helm": {
+   "byBody": {
+    "cloth": "layer_helm_cloth.webp",
+    "leather": "layer_helm_leather.webp",
+    "plate": "layer_helm_plate.webp",
+    "robe": "layer_helm_robe.webp",
+    "f_cloth": "layer_helm_f_cloth.webp",
+    "f_leather": "layer_helm_f_leather.webp",
+    "f_plate": "layer_helm_f_plate.webp",
+    "f_robe": "layer_helm_f_robe.webp"
+   }
+  }
+ },
+ "cell": [
+  352,
+  440
+ ]
+}

@@ -1,0 +1,1736 @@
+{
+ "sheets": {
+  "1un52w1un52w1un5": "throw",
+  "48dkqu48dkqu48dk": "books",
+  "h3zvyhh3zvyhh3zv": "armor1",
+  "h7itlgh7itlgh7it": "armor2",
+  "tugz8rtugz8rtugz": "scrolls",
+  "q0tmovq0tmovq0tm": "jewelry",
+  "s44aqjs44aqjs44a": "potions",
+  "z67c3ez67c3ez67c": "misc",
+  "jdvfczjdvfczjdvf": "weapons1",
+  "ugfkrqugfkrqugfk": "weapons2",
+  "m5g1vmm5g1vmm5g1": "keys",
+  "1kwm671kwm671kwm": "items2",
+  "hiuvf5hiuvf5hiuv": "sheetA",
+  "53eif553eif553ei": "sheetB"
+ },
+ "icons": {
+  "sword": [
+   "weapons1",
+   0,
+   0
+  ],
+  "greatsword": [
+   "weapons1",
+   0,
+   1
+  ],
+  "shortsword": [
+   "weapons1",
+   0,
+   2
+  ],
+  "rapier": [
+   "weapons1",
+   0,
+   3
+  ],
+  "scimitar": [
+   "weapons1",
+   0,
+   4
+  ],
+  "dagger": [
+   "weapons1",
+   0,
+   5
+  ],
+  "axe": [
+   "weapons1",
+   1,
+   0
+  ],
+  "greataxe": [
+   "weapons1",
+   1,
+   1
+  ],
+  "handaxe": [
+   "weapons1",
+   1,
+   2
+  ],
+  "mace": [
+   "weapons1",
+   1,
+   4
+  ],
+  "morningstar": [
+   "weapons1",
+   1,
+   5
+  ],
+  "hammer": [
+   "weapons1",
+   2,
+   0
+  ],
+  "maul": [
+   "weapons1",
+   2,
+   1
+  ],
+  "flail": [
+   "weapons1",
+   2,
+   2
+  ],
+  "glaive": [
+   "weapons1",
+   2,
+   3
+  ],
+  "halberd": [
+   "weapons1",
+   2,
+   4
+  ],
+  "spear": [
+   "weapons1",
+   3,
+   0
+  ],
+  "trident": [
+   "weapons1",
+   3,
+   1
+  ],
+  "shortbow": [
+   "weapons1",
+   3,
+   2
+  ],
+  "bow": [
+   "weapons1",
+   3,
+   3
+  ],
+  "crossbow": [
+   "weapons1",
+   3,
+   4
+  ],
+  "heavy_crossbow": [
+   "weapons1",
+   3,
+   5
+  ],
+  "staff_nature": [
+   "weapons1",
+   4,
+   0
+  ],
+  "staff_magic": [
+   "weapons1",
+   4,
+   1
+  ],
+  "staff": [
+   "weapons1",
+   4,
+   2
+  ],
+  "bastard": [
+   "weapons1",
+   4,
+   5
+  ],
+  "composite_bow": [
+   "weapons2",
+   3,
+   2
+  ],
+  "wand": [
+   "weapons2",
+   4,
+   4
+  ],
+  "wand_fire": [
+   "weapons2",
+   4,
+   3
+  ],
+  "wand_magic": [
+   "weapons2",
+   4,
+   5
+  ],
+  "sickle": [
+   "weapons2",
+   5,
+   3
+  ],
+  "arrow": [
+   "throw",
+   0,
+   0
+  ],
+  "arrow_fire": [
+   "throw",
+   0,
+   5
+  ],
+  "arrow_acid": [
+   "throw",
+   0,
+   6
+  ],
+  "arrow_cold": [
+   "throw",
+   1,
+   0
+  ],
+  "arrow_lightning": [
+   "throw",
+   1,
+   1
+  ],
+  "arrow_silver": [
+   "throw",
+   1,
+   2
+  ],
+  "bolt": [
+   "throw",
+   2,
+   0
+  ],
+  "dart": [
+   "throw",
+   4,
+   1
+  ],
+  "sling": [
+   "items2",
+   1,
+   0
+  ],
+  "oil_fire": [
+   "throw",
+   4,
+   2
+  ],
+  "vial_acid": [
+   "throw",
+   4,
+   3
+  ],
+  "javelin": [
+   "throw",
+   3,
+   4
+  ],
+  "armor_padded": [
+   "armor2",
+   0,
+   0
+  ],
+  "armor_leather": [
+   "armor2",
+   0,
+   1
+  ],
+  "armor_studded": [
+   "armor2",
+   0,
+   2
+  ],
+  "armor_hide": [
+   "armor2",
+   0,
+   3
+  ],
+  "armor_scale": [
+   "armor2",
+   0,
+   5
+  ],
+  "armor_chain": [
+   "armor2",
+   1,
+   1
+  ],
+  "armor_splint": [
+   "armor2",
+   1,
+   2
+  ],
+  "armor_banded": [
+   "armor2",
+   1,
+   3
+  ],
+  "armor_halfplate": [
+   "armor2",
+   1,
+   4
+  ],
+  "armor_plate": [
+   "armor2",
+   1,
+   5
+  ],
+  "armor_elven": [
+   "armor2",
+   3,
+   2
+  ],
+  "helmet": [
+   "armor2",
+   2,
+   0
+  ],
+  "helmet_visor": [
+   "armor2",
+   2,
+   1
+  ],
+  "helmet_winged": [
+   "armor2",
+   5,
+   1
+  ],
+  "shield": [
+   "armor2",
+   2,
+   4
+  ],
+  "shield_kite": [
+   "armor2",
+   2,
+   5
+  ],
+  "shield_sun": [
+   "armor2",
+   5,
+   0
+  ],
+  "gauntlets": [
+   "armor2",
+   2,
+   2
+  ],
+  "robe": [
+   "armor2",
+   3,
+   0
+  ],
+  "robe_arch": [
+   "armor2",
+   3,
+   1
+  ],
+  "cloak": [
+   "armor2",
+   4,
+   0
+  ],
+  "cloak_dark": [
+   "armor2",
+   4,
+   1
+  ],
+  "circlet": [
+   "armor2",
+   4,
+   4
+  ],
+  "ring": [
+   "jewelry",
+   0,
+   1
+  ],
+  "ring_silver": [
+   "jewelry",
+   0,
+   0
+  ],
+  "ring_bronze": [
+   "jewelry",
+   0,
+   2
+  ],
+  "amulet": [
+   "jewelry",
+   0,
+   3
+  ],
+  "necklace": [
+   "jewelry",
+   0,
+   6
+  ],
+  "amulet_dark": [
+   "jewelry",
+   1,
+   4
+  ],
+  "amulet_bronze": [
+   "jewelry",
+   1,
+   0
+  ],
+  "cloak_blue": [
+   "jewelry",
+   2,
+   1
+  ],
+  "cloak_red": [
+   "jewelry",
+   2,
+   4
+  ],
+  "boots": [
+   "jewelry",
+   4,
+   1
+  ],
+  "boots_speed": [
+   "jewelry",
+   4,
+   5
+  ],
+  "boots_plate": [
+   "jewelry",
+   4,
+   2
+  ],
+  "boots_winter": [
+   "jewelry",
+   4,
+   4
+  ],
+  "belt": [
+   "misc",
+   0,
+   0
+  ],
+  "belt_elven": [
+   "misc",
+   0,
+   1
+  ],
+  "belt_studded": [
+   "misc",
+   0,
+   2
+  ],
+  "belt_dwarven": [
+   "misc",
+   0,
+   5
+  ],
+  "gloves": [
+   "misc",
+   1,
+   0
+  ],
+  "gem": [
+   "misc",
+   3,
+   0
+  ],
+  "coin": [
+   "misc",
+   3,
+   2
+  ],
+  "heart": [
+   "misc",
+   3,
+   1
+  ],
+  "bag": [
+   "misc",
+   5,
+   2
+  ],
+  "lockpicks": [
+   "misc",
+   5,
+   0
+  ],
+  "locket": [
+   "misc",
+   3,
+   6
+  ],
+  "dust": [
+   "misc",
+   4,
+   5
+  ],
+  "book": [
+   "books",
+   0,
+   0
+  ],
+  "book_dark": [
+   "books",
+   0,
+   2
+  ],
+  "mage": [
+   "books",
+   1,
+   0
+  ],
+  "manual": [
+   "books",
+   1,
+   3
+  ],
+  "priest": [
+   "books",
+   3,
+   0
+  ],
+  "tome": [
+   "books",
+   4,
+   5
+  ],
+  "map": [
+   "books",
+   2,
+   1
+  ],
+  "scroll": [
+   "scrolls",
+   0,
+   4
+  ],
+  "scroll_heal": [
+   "scrolls",
+   0,
+   0
+  ],
+  "scroll_revive": [
+   "scrolls",
+   0,
+   1
+  ],
+  "scroll_fire": [
+   "scrolls",
+   1,
+   0
+  ],
+  "scroll_missile": [
+   "scrolls",
+   1,
+   1
+  ],
+  "scroll_lightning": [
+   "scrolls",
+   1,
+   2
+  ],
+  "scroll_cold": [
+   "scrolls",
+   1,
+   3
+  ],
+  "scroll_sleep": [
+   "scrolls",
+   2,
+   0
+  ],
+  "scroll_hold": [
+   "scrolls",
+   2,
+   1
+  ],
+  "scroll_blur": [
+   "scrolls",
+   2,
+   2
+  ],
+  "scroll_mirror": [
+   "scrolls",
+   2,
+   3
+  ],
+  "scroll_invis": [
+   "scrolls",
+   3,
+   0
+  ],
+  "scroll_knock": [
+   "scrolls",
+   3,
+   6
+  ],
+  "scroll_bless": [
+   "scrolls",
+   4,
+   2
+  ],
+  "scroll_resist": [
+   "scrolls",
+   4,
+   1
+  ],
+  "scroll_bane": [
+   "scrolls",
+   4,
+   3
+  ],
+  "scroll_sanctuary": [
+   "scrolls",
+   4,
+   5
+  ],
+  "scroll_door": [
+   "scrolls",
+   5,
+   1
+  ],
+  "potion": [
+   "potions",
+   0,
+   0
+  ],
+  "potion_superior": [
+   "potions",
+   0,
+   2
+  ],
+  "potion_blue": [
+   "potions",
+   0,
+   6
+  ],
+  "potion_strength": [
+   "potions",
+   1,
+   0
+  ],
+  "potion_yellow": [
+   "potions",
+   1,
+   1
+  ],
+  "potion_clear": [
+   "potions",
+   1,
+   2
+  ],
+  "potion_gold": [
+   "potions",
+   2,
+   0
+  ],
+  "potion_fire": [
+   "potions",
+   2,
+   1
+  ],
+  "potion_ice": [
+   "potions",
+   2,
+   2
+  ],
+  "potion_green": [
+   "potions",
+   2,
+   3
+  ],
+  "potion_dark": [
+   "potions",
+   2,
+   5
+  ],
+  "potion_purple": [
+   "potions",
+   4,
+   3
+  ],
+  "potion_poison": [
+   "potions",
+   4,
+   1
+  ],
+  "potion_acid": [
+   "potions",
+   4,
+   2
+  ],
+  "potion_brain": [
+   "potions",
+   5,
+   4
+  ],
+  "potion_sky": [
+   "potions",
+   3,
+   4
+  ],
+  "key": [
+   "keys",
+   0,
+   0
+  ],
+  "key_brass": [
+   "keys",
+   0,
+   1
+  ],
+  "key_ornate": [
+   "keys",
+   0,
+   2
+  ],
+  "chest": [
+   "keys",
+   5,
+   1
+  ],
+  "letter": [
+   "keys",
+   5,
+   5
+  ],
+  "rune": [
+   "keys",
+   1,
+   3
+  ],
+  "idol": [
+   "keys",
+   2,
+   1
+  ],
+  "gold": [
+   "misc",
+   3,
+   2
+  ],
+  "str": [
+   "sheetA",
+   0,
+   0
+  ],
+  "dex": [
+   "sheetA",
+   0,
+   1
+  ],
+  "con": [
+   "sheetA",
+   0,
+   2
+  ],
+  "int": [
+   "sheetA",
+   0,
+   3
+  ],
+  "wis": [
+   "sheetA",
+   0,
+   4
+  ],
+  "cha": [
+   "sheetA",
+   0,
+   6
+  ],
+  "hp": [
+   "sheetA",
+   1,
+   0
+  ],
+  "xp": [
+   "sheetA",
+   1,
+   1
+  ],
+  "skull": [
+   "sheetA",
+   1,
+   2
+  ],
+  "save": [
+   "sheetA",
+   1,
+   3
+  ],
+  "open": [
+   "sheetA",
+   1,
+   5
+  ],
+  "innate": [
+   "sheetA",
+   1,
+   6
+  ],
+  "star_full": [
+   "sheetA",
+   2,
+   0
+  ],
+  "star_empty": [
+   "sheetA",
+   2,
+   1
+  ],
+  "pin": [
+   "sheetA",
+   2,
+   2
+  ],
+  "party": [
+   "sheetA",
+   2,
+   3
+  ],
+  "settings": [
+   "sheetA",
+   2,
+   4
+  ],
+  "undo": [
+   "sheetA",
+   2,
+   6
+  ],
+  "warning": [
+   "sheetA",
+   3,
+   0
+  ],
+  "check": [
+   "sheetA",
+   3,
+   1
+  ],
+  "search": [
+   "sheetA",
+   3,
+   2
+  ],
+  "ac": [
+   "sheetA",
+   3,
+   3
+  ],
+  "thac0": [
+   "sheetA",
+   3,
+   4
+  ],
+  "resist": [
+   "sheetA",
+   3,
+   6
+  ],
+  "bullet": [
+   "items2",
+   0,
+   0
+  ],
+  "quiver": [
+   "items2",
+   0,
+   1
+  ],
+  "rod": [
+   "items2",
+   0,
+   2
+  ],
+  "case_scroll": [
+   "items2",
+   0,
+   3
+  ],
+  "case_potion": [
+   "items2",
+   0,
+   4
+  ],
+  "bag_gem": [
+   "items2",
+   0,
+   5
+  ],
+  "belt_ammo": [
+   "items2",
+   0,
+   6
+  ],
+  "club": [
+   "items2",
+   1,
+   1
+  ],
+  "katana": [
+   "items2",
+   1,
+   2
+  ],
+  "ioun_white": [
+   "items2",
+   1,
+   3
+  ],
+  "ioun_rose": [
+   "items2",
+   1,
+   4
+  ],
+  "ioun_green": [
+   "items2",
+   1,
+   5
+  ],
+  "ioun_gold": [
+   "items2",
+   1,
+   6
+  ],
+  "ioun_obsidian": [
+   "items2",
+   2,
+   0
+  ],
+  "ioun_silver": [
+   "items2",
+   2,
+   1
+  ],
+  "ioun_lavender": [
+   "items2",
+   2,
+   2
+  ],
+  "ioun_bronze": [
+   "items2",
+   2,
+   3
+  ],
+  "gem_red": [
+   "items2",
+   2,
+   4
+  ],
+  "gem_orange": [
+   "items2",
+   2,
+   5
+  ],
+  "gem_yellow": [
+   "items2",
+   2,
+   6
+  ],
+  "gem_green": [
+   "items2",
+   3,
+   0
+  ],
+  "gem_teal": [
+   "items2",
+   3,
+   1
+  ],
+  "gem_blue": [
+   "items2",
+   3,
+   2
+  ],
+  "gem_purple": [
+   "items2",
+   3,
+   3
+  ],
+  "gem_pink": [
+   "items2",
+   3,
+   4
+  ],
+  "gem_white": [
+   "items2",
+   3,
+   5
+  ],
+  "gem_black": [
+   "items2",
+   3,
+   6
+  ],
+  "pearl": [
+   "items2",
+   4,
+   0
+  ],
+  "gem_rainbow": [
+   "items2",
+   4,
+   1
+  ],
+  "helmet_hood": [
+   "items2",
+   4,
+   2
+  ],
+  "gold_pile": [
+   "items2",
+   4,
+   3
+  ],
+  "horn": [
+   "items2",
+   4,
+   4
+  ],
+  "harp": [
+   "items2",
+   4,
+   5
+  ],
+  "figurine": [
+   "items2",
+   4,
+   6
+  ],
+  "class_1": [
+   "sheetB",
+   0,
+   0
+  ],
+  "class_2": [
+   "sheetB",
+   0,
+   2
+  ],
+  "class_3": [
+   "sheetB",
+   0,
+   3
+  ],
+  "class_4": [
+   "sheetB",
+   0,
+   4
+  ],
+  "class_5": [
+   "sheetB",
+   0,
+   5
+  ],
+  "class_6": [
+   "sheetB",
+   1,
+   0
+  ],
+  "class_7": [
+   "sheetB",
+   1,
+   1
+  ],
+  "class_8": [
+   "sheetB",
+   1,
+   3
+  ],
+  "class_9": [
+   "sheetB",
+   1,
+   4
+  ],
+  "class_10": [
+   "sheetB",
+   1,
+   6
+  ],
+  "class_11": [
+   "sheetB",
+   2,
+   0
+  ],
+  "class_12": [
+   "sheetB",
+   2,
+   1
+  ],
+  "class_13": [
+   "sheetB",
+   2,
+   3
+  ],
+  "class_14": [
+   "sheetB",
+   2,
+   4
+  ],
+  "class_15": [
+   "sheetB",
+   2,
+   6
+  ],
+  "class_16": [
+   "sheetB",
+   3,
+   0
+  ],
+  "class_17": [
+   "sheetB",
+   3,
+   1
+  ],
+  "class_18": [
+   "sheetB",
+   3,
+   3
+  ],
+  "class_19": [
+   "sheetB",
+   3,
+   4
+  ],
+  "class_20": [
+   "sheetB",
+   3,
+   5
+  ],
+  "ring_ruby": [
+   "jewelry2",
+   0,
+   0
+  ],
+  "ring_jade": [
+   "jewelry2",
+   0,
+   1
+  ],
+  "ring_onyx": [
+   "jewelry2",
+   0,
+   2
+  ],
+  "ring_gold": [
+   "jewelry2",
+   1,
+   0
+  ],
+  "ring_opal": [
+   "jewelry2",
+   1,
+   1
+  ],
+  "ring_wood": [
+   "jewelry2",
+   1,
+   2
+  ],
+  "ring_signet": [
+   "jewelry2",
+   2,
+   0
+  ],
+  "ring_skull": [
+   "jewelry2",
+   2,
+   1
+  ],
+  "ring_cluster": [
+   "jewelry2",
+   2,
+   2
+  ],
+  "amulet_sun": [
+   "jewelry3",
+   0,
+   0
+  ],
+  "amulet_vial": [
+   "jewelry3",
+   0,
+   1
+  ],
+  "amulet_jade": [
+   "jewelry3",
+   0,
+   2
+  ],
+  "amulet_garnet": [
+   "jewelry3",
+   1,
+   0
+  ],
+  "amulet_fang": [
+   "jewelry3",
+   1,
+   1
+  ],
+  "amulet_star": [
+   "jewelry3",
+   1,
+   2
+  ],
+  "amulet_eye": [
+   "jewelry3",
+   2,
+   0
+  ],
+  "amulet_skull": [
+   "jewelry3",
+   2,
+   1
+  ],
+  "amulet_shield": [
+   "jewelry3",
+   2,
+   2
+  ],
+  "dagger_simple": [
+   "weapons3",
+   0,
+   0
+  ],
+  "dagger_jeweled": [
+   "weapons3",
+   0,
+   1
+  ],
+  "sword_flame": [
+   "weapons3",
+   0,
+   2
+  ],
+  "sword_electric": [
+   "weapons3",
+   1,
+   0
+  ],
+  "sword_cursed": [
+   "weapons3",
+   1,
+   1
+  ],
+  "shield_round": [
+   "weapons3",
+   1,
+   2
+  ],
+  "shield_tower": [
+   "weapons3",
+   2,
+   0
+  ],
+  "club_spiked": [
+   "weapons3",
+   2,
+   1
+  ],
+  "mace_holy": [
+   "weapons3",
+   2,
+   2
+  ],
+  "goblet": [
+   "curios2",
+   0,
+   0
+  ],
+  "bottle_wine": [
+   "curios2",
+   0,
+   1
+  ],
+  "glasses": [
+   "curios2",
+   0,
+   2
+  ],
+  "rabbit_foot": [
+   "curios2",
+   1,
+   0
+  ],
+  "stake": [
+   "curios2",
+   1,
+   1
+  ],
+  "soul_gem": [
+   "curios2",
+   1,
+   2
+  ],
+  "bone": [
+   "curios2",
+   2,
+   0
+  ],
+  "pantaloons": [
+   "curios2",
+   2,
+   1
+  ],
+  "bundle": [
+   "curios2",
+   2,
+   2
+  ],
+  "scroll_charm": [
+   "scrolls2",
+   0,
+   0
+  ],
+  "scroll_summon": [
+   "scrolls2",
+   0,
+   1
+  ],
+  "scroll_necro": [
+   "scrolls2",
+   0,
+   2
+  ],
+  "scroll_divination": [
+   "scrolls2",
+   1,
+   0
+  ],
+  "scroll_poison": [
+   "scrolls2",
+   1,
+   1
+  ],
+  "scroll_protection": [
+   "scrolls2",
+   1,
+   2
+  ],
+  "scroll_transmute": [
+   "scrolls2",
+   2,
+   0
+  ],
+  "scroll_cursed": [
+   "scrolls2",
+   2,
+   1
+  ],
+  "scroll_wish": [
+   "scrolls2",
+   2,
+   2
+  ],
+  "wand_ice": [
+   "wands1",
+   0,
+   0
+  ],
+  "wand_storm": [
+   "wands1",
+   0,
+   1
+  ],
+  "wand_moon": [
+   "wands1",
+   0,
+   2
+  ],
+  "wand_poison": [
+   "wands1",
+   1,
+   0
+  ],
+  "wand_portal": [
+   "wands1",
+   1,
+   1
+  ],
+  "wand_thorn": [
+   "wands1",
+   1,
+   2
+  ],
+  "wand_prism": [
+   "wands1",
+   2,
+   0
+  ],
+  "wand_gem": [
+   "wands1",
+   2,
+   1
+  ],
+  "staff_ram": [
+   "wands1",
+   2,
+   2
+  ],
+  "bracers_leather": [
+   "bracers1",
+   0,
+   0
+  ],
+  "bracers_steel": [
+   "bracers1",
+   0,
+   1
+  ],
+  "bracers_rune": [
+   "bracers1",
+   0,
+   2
+  ],
+  "bracers_gilded": [
+   "bracers1",
+   1,
+   0
+  ],
+  "bracers_archery": [
+   "bracers1",
+   1,
+   1
+  ],
+  "gloves_healing": [
+   "bracers1",
+   1,
+   2
+  ],
+  "gauntlets_heavy": [
+   "bracers1",
+   2,
+   0
+  ],
+  "gloves_thief": [
+   "bracers1",
+   2,
+   1
+  ],
+  "gauntlets_spiked": [
+   "bracers1",
+   2,
+   2
+  ]
+ },
+ "keepEnclosed": [
+  "books",
+  "items2",
+  "jewelry",
+  "keys",
+  "misc",
+  "potions",
+  "scrolls",
+  "sheetA",
+  "sheetB"
+ ],
+ "planned": {
+  "items2": [
+   "bullet",
+   "quiver",
+   "rod",
+   "case_scroll",
+   "case_potion",
+   "bag_gem",
+   "belt_ammo",
+   "sling",
+   "club",
+   "katana",
+   "ioun_white",
+   "ioun_rose",
+   "ioun_green",
+   "ioun_gold",
+   "ioun_obsidian",
+   "ioun_silver",
+   "ioun_lavender",
+   "ioun_bronze",
+   "gem_red",
+   "gem_orange",
+   "gem_yellow",
+   "gem_green",
+   "gem_teal",
+   "gem_blue",
+   "gem_purple",
+   "gem_pink",
+   "gem_white",
+   "gem_black",
+   "pearl",
+   "gem_rainbow",
+   "helmet_hood",
+   "gold_pile",
+   "horn",
+   "harp",
+   "figurine"
+  ],
+  "ui": [
+   "str",
+   "dex",
+   "con",
+   "int",
+   "wis",
+   "cha",
+   "hp",
+   "xp",
+   "skull",
+   "save",
+   "open",
+   "innate",
+   "star_full",
+   "star_empty",
+   "pin",
+   "party",
+   "settings",
+   "undo",
+   "warning",
+   "check",
+   "search",
+   "ac",
+   "thac0",
+   "resist"
+  ],
+  "classes": [
+   "class_1",
+   "class_2",
+   "class_3",
+   "class_4",
+   "class_5",
+   "class_6",
+   "class_7",
+   "class_8",
+   "class_9",
+   "class_10",
+   "class_11",
+   "class_12",
+   "class_13",
+   "class_14",
+   "class_15",
+   "class_16",
+   "class_17",
+   "class_18",
+   "class_19",
+   "class_20"
+  ],
+  "spells": [
+   "spell_acid",
+   "spell_animate_dead",
+   "spell_bless",
+   "spell_blur",
+   "spell_charm",
+   "spell_confusion",
+   "spell_control_weather",
+   "spell_curse_weak",
+   "spell_detect_evil",
+   "spell_dispel_magic",
+   "spell_domination",
+   "spell_entangle",
+   "spell_fear",
+   "spell_feeblemind",
+   "spell_finger_death",
+   "spell_fire",
+   "spell_fire_elemental",
+   "spell_force_orb",
+   "spell_frost",
+   "spell_ghost",
+   "spell_globe",
+   "spell_haste",
+   "spell_heal",
+   "spell_hold",
+   "spell_hypnotic",
+   "spell_identify",
+   "spell_invisibility",
+   "spell_knock",
+   "spell_levitate",
+   "spell_lightning",
+   "spell_mirror_image",
+   "spell_missiles",
+   "spell_negative_ray",
+   "spell_petrify",
+   "spell_planar_gate",
+   "spell_poison_gas",
+   "spell_polymorph",
+   "spell_raise_dead",
+   "spell_remove_curse",
+   "spell_resist_elements",
+   "spell_shield_bubble",
+   "spell_sleep",
+   "spell_slow",
+   "spell_speed_boots",
+   "spell_spell_deflect",
+   "spell_spell_turn",
+   "spell_stoneskin",
+   "spell_strength_boost",
+   "spell_summon_circle",
+   "spell_summon_portal",
+   "spell_sunbeam",
+   "spell_vampiric",
+   "spell_wall_fire",
+   "spell_ward_rune"
+  ],
+  "tabs": [
+   "tab_overview",
+   "tab_items",
+   "tab_profs",
+   "tab_spells",
+   "tab_stats",
+   "tab_gold",
+   "tab_reputation",
+   "tab_xp",
+   "tab_undo",
+   "tab_hp"
+  ],
+  "spells_red": [
+   "spell_acid",
+   "spell_charm",
+   "spell_confusion",
+   "spell_curse_weak",
+   "spell_domination",
+   "spell_entangle",
+   "spell_fear",
+   "spell_feeblemind",
+   "spell_finger_death",
+   "spell_fire",
+   "spell_force_orb",
+   "spell_frost",
+   "spell_hold",
+   "spell_hypnotic",
+   "spell_lightning",
+   "spell_missiles",
+   "spell_negative_ray",
+   "spell_petrify",
+   "spell_poison_gas",
+   "spell_sleep",
+   "spell_slow",
+   "spell_sunbeam",
+   "spell_vampiric",
+   "spell_wall_fire"
+  ],
+  "spells_blue": [
+   "spell_bless",
+   "spell_blur",
+   "spell_globe",
+   "spell_haste",
+   "spell_heal",
+   "spell_invisibility",
+   "spell_levitate",
+   "spell_mirror_image",
+   "spell_polymorph",
+   "spell_raise_dead",
+   "spell_remove_curse",
+   "spell_resist_elements",
+   "spell_shield_bubble",
+   "spell_speed_boots",
+   "spell_spell_deflect",
+   "spell_spell_turn",
+   "spell_stoneskin",
+   "spell_strength_boost"
+  ],
+  "spells_white": [
+   "spell_animate_dead",
+   "spell_control_weather",
+   "spell_detect_evil",
+   "spell_dispel_magic",
+   "spell_fire_elemental",
+   "spell_ghost",
+   "spell_identify",
+   "spell_knock",
+   "spell_planar_gate",
+   "spell_summon_circle",
+   "spell_summon_portal",
+   "spell_ward_rune"
+  ],
+  "spells_new_red": [
+   "spell_cacofiend",
+   "spell_writhing_fog",
+   "spell_miscast",
+   "spell_false_dawn",
+   "spell_blade_barrier",
+   "spell_dolorous_decay",
+   "spell_bolt_of_glory",
+   "spell_energy_blades",
+   "spell_earthquake",
+   "spell_ethereal_retribution",
+   "spell_implosion",
+   "spell_globe_of_blades"
+  ],
+  "spells_new_blue": [
+   "spell_vocalize",
+   "spell_time_stop",
+   "spell_sweet_air",
+   "spell_spiritual_clarity",
+   "spell_death_ward",
+   "spell_pixie_dust",
+   "spell_magic_resistance",
+   "spell_repulse_undead",
+   "spell_physical_mirror",
+   "spell_flaming_aura"
+  ],
+  "spells_new_white": [
+   "spell_infravision",
+   "spell_reckless_dweomer",
+   "spell_sequencer",
+   "spell_limited_wish",
+   "spell_wish",
+   "spell_woodland_beings",
+   "spell_recall_spirit",
+   "spell_aerial_servant",
+   "spell_spiritual_lock"
+  ],
+  "familiars": [
+   "fam_pseudodragon",
+   "fam_fairy",
+   "fam_ferret",
+   "fam_rabbit",
+   "fam_cat",
+   "fam_imp",
+   "fam_mephit",
+   "fam_quasit"
+  ]
+ },
+ "fillHoles": [
+  "items2",
+  "sheetA"
+ ],
+ "noFillCells": {
+  "items2": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "sheetA": [
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ]
+  ]
+ },
+ "noCut": [
+  "sheetB"
+ ],
+ "iconNotes": "class_9 (Kämpfer/Dieb) sieht wie der Kämpfer aus, class_14 (Kleriker/Magier) zeigt zusätzlich einen Dolch: das Blatt hatte keine besseren Emblems."
+}
