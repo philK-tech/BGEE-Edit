@@ -1,6 +1,10 @@
 # Changelog
 
-Versionierung nach SemVer mit Vorabkennung (-beta: alle Grundfunktionen sind durchgespielt).
+Versionierung nach SemVer (N.N.N), einheitlich mit den anderen Projekten. Bis 3.4.1 trugen die Nummern den Zusatz -beta.
+
+## 3.4.2
+
+- Der Zusatz -beta entfällt. Die Versionsführung ist vereinheitlicht: `npm run version:setze -- patch` schreibt `package.json`, `package-lock.json` und `src/version.ts` in einem Schritt, `npm run test:version` prüft alle Stellen und diesen Changelog. Die Sperrdatei stand noch auf 3.0.0-beta.
 
 ## 3.4.1-beta
 
