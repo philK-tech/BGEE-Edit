@@ -1,0 +1,24 @@
+# Bei jedem Push nach main und jedem Pull Request: Versionsführung, Typprüfung, Bau und die Tests ohne Spielstände.
+# Die Spielstände (test/fixtures/) liegen nicht im Repository; der vollständige Lauf ist lokal `npm test`.
+name: Prüfen
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Bauen
+        run: npm run build
+      - name: Versionsführung, Typprüfung, Tests ohne Spielstände
+        run: npm run test:ci

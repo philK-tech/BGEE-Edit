@@ -1,6 +1,6 @@
 {
   "name": "bg-ee-editor",
-  "version": "3.4.3",
+  "version": "3.4.5",
   "private": true,
   "description": "Browser-Editor für Baldur's Gate EE Charaktere und Spielstände",
   "type": "module",
@@ -12,7 +12,8 @@
     "icons": "python3 tools/slice_sheets.py assets/sheets",
     "pretest": "node build.mjs",
     "version:setze": "node scripts/version.mjs setze",
-    "test:version": "node scripts/version.mjs pruefe"
+    "test:version": "node scripts/version.mjs pruefe",
+    "test:ci": "node scripts/version.mjs pruefe && tsc -p . && node scripts/test-ohne-spielstaende.mjs"
   },
   "dependencies": {
     "fflate": "^0.8.2"
