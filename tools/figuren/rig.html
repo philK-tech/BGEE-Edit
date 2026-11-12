@@ -14,7 +14,7 @@ const steel=()=>new THREE.MeshStandardMaterial({color:0x9097a0,metalness:0.85,ro
 function paintBody(geo,kind){
   geo.computeBoundingBox();const bb=geo.boundingBox,hh=bb.max.y-bb.min.y;const pos=geo.attributes.position,nor=geo.attributes.normal;
   const col=new Float32Array(pos.count*3);
-  const P={cloth:{top:0x8a7650,mid:0x6a5a40,boot:0x4b3524,belt:0x3a2a1c},leather:{top:0x6b4a2c,mid:0x4e3a28,boot:0x3a281a,belt:0x2c2016},plate:{top:0x7c838c,mid:0x727982,boot:0x6a717a,belt:0x5a4a3a},robe:{top:0x7a2f2a,mid:0x7a2f2a,boot:0x4b3524,belt:0x3a2a1c}}[kind];
+  const P={cloth:{top:0x8a7650,mid:0x6a5a40,boot:0x4b3524,belt:0x3a2a1c},leather:{top:0x6b4a2c,mid:0x4e3a28,boot:0x3a281a,belt:0x2c2016},plate:{top:0x7c838c,mid:0x727982,boot:0x6a717a,belt:0x5a4a3a},robe:{top:0x7a2f2a,mid:0x7a2f2a,boot:0x4b3524,belt:0x3a2a1c},chain:{top:0x6d737b,mid:0x5d636b,boot:0x3a281a,belt:0x3a2a1c}}[kind];
   const skin=C(0xd9a98a);
   for(let i=0;i<pos.count;i++){
     const x=pos.getX(i),y=pos.getY(i);const ny=(y-bb.min.y)/hh;
@@ -22,7 +22,7 @@ function paintBody(geo,kind){
     if(ny<0.13)c=C(P.boot);else if(ny<(kind==='cloth'?0.36:0.46)&&kind!=='robe')c=C(P.mid);
     if(kind==='robe'&&ny<0.03)c=C(P.boot);
     if(Math.abs(x)>0.55&&ny>0.5&&ny<0.9)c=skin;
-    if(ny>({cloth:0.855,leather:0.87,plate:0.885,robe:0.875})[kind])c=skin;
+    if(ny>({cloth:0.855,leather:0.87,plate:0.885,robe:0.875,chain:0.875})[kind])c=skin;
     col.set([c.r,c.g,c.b],i*3);
   }
   geo.setAttribute('color',new THREE.BufferAttribute(col,3));

@@ -2,6 +2,13 @@
 
 Versionierung nach SemVer (N.N.N), einheitlich mit den anderen Projekten. Bis 3.4.1 trugen die Nummern den Zusatz -beta.
 
+## 3.5.0
+
+- Neue Figurenbilder: Kettenhemd-Körper für Mann und Frau (die Rüstungsart Kette hat jetzt eigene Bilder statt Platte als Ersatz).
+- Neue Waffen als Ebenen: Axt, Hellebarde (langer Axtkopf), Streitkolben, Speer, Stab und Bogen. Morgenstern, Flegel, Hammer und Keule erscheinen vorerst als Streitkolben.
+- Drei weitere Helme (Topfhelm, offener Helm mit Nasensteg, Lederhaube mit Kragen) und ein Rundschild. Die Form folgt dem Namen des Gegenstands (`helmKey`, `shieldKey` in `src/figure-layers.ts`); der Hörnerhelm bleibt für Helme mit „Horn" im Namen, jeder andere Helm ohne Stichwort zeigt den offenen Helm.
+- `tools/figuren/rendern.cjs` liest mit der Umgebungsvariable `FIG_CONFIG` auch eine andere Konfiguration, damit sich einzelne Gegenstände zum Prüfen rendern lassen.
+
 ## 3.4.5
 
 - Zwei echte Spielstände (Steam Cloud) liegen jetzt als Testdateien im Repository: `test/spielstaende/nashkell-3.cloud` und `kapitel-7-start.cloud`. `test/spielstaende.test.ts` prüft je Spielstand das Einlesen (Gruppe, Charaktere, Gegenstände, Vorschaubild, Porträt), dass unverändertes Speichern Byte für Byte gleich ist, und das Ergänzen eines Gegenstands bis zum neu geschriebenen Paket. Diese Tests laufen auch in der Prüfung auf GitHub mit, weil sie nicht unter `test/fixtures/` liegen.

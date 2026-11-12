@@ -13,7 +13,7 @@ const fs = require('fs'), path = require('path'), http = require('http'), { exec
 let chromium;
 try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require('/opt/npm-tools/node_modules/playwright')); }
 const root = path.join(__dirname, '..', '..');
-const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
+const cfg = JSON.parse(fs.readFileSync(process.env.FIG_CONFIG || path.join(__dirname, 'config.json'), 'utf8'));
 const only = process.argv[2] ? process.argv[2].split(',') : Object.keys(cfg.bodies);
 const out = path.join(root, 'assets', 'sprites');
 const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'figuren-'));

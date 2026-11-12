@@ -77,6 +77,14 @@
         "depth": 0.055,
         "behind": 0.055
       }
+    },
+    "chain": {
+      "file": "/assets/3d-quellen/koerper_chain.glb",
+      "kind": "chain"
+    },
+    "f_chain": {
+      "file": "/assets/3d-quellen/frau_chain.glb",
+      "kind": "chain"
     }
   },
   "items": [
@@ -155,6 +163,153 @@
         0,
         1.875,
         0.02
+      ]
+    },
+    {
+      "key": "shield_round",
+      "file": "/assets/3d-quellen/schild_rund.glb",
+      "scale": 0.4,
+      "at": "left",
+      "dx": 0.015,
+      "dy": 0.0,
+      "dz": 0.01,
+      "euler": [
+        0,
+        35,
+        -25
+      ],
+      "anchorBack": true
+    },
+    {
+      "key": "helm_haube",
+      "file": "/assets/3d-quellen/helm_haube.glb",
+      "scale": 0.23,
+      "at": [
+        0,
+        1.81,
+        0.0
+      ]
+    },
+    {
+      "key": "helm_offen",
+      "file": "/assets/3d-quellen/helm_offen.glb",
+      "scale": 0.2,
+      "at": [
+        0,
+        1.86,
+        0.0
+      ]
+    },
+    {
+      "key": "helm_topf",
+      "file": "/assets/3d-quellen/helm_topf.glb",
+      "scale": 0.2,
+      "at": [
+        0,
+        1.85,
+        0.0
+      ]
+    },
+    {
+      "key": "axe",
+      "file": "/assets/3d-quellen/axt.glb",
+      "scale": 0.4,
+      "at": "right",
+      "pivot": [
+        0,
+        -0.55,
+        0
+      ],
+      "flip": false,
+      "euler": [
+        18,
+        90,
+        -9
+      ]
+    },
+    {
+      "key": "halberd",
+      "file": "/assets/3d-quellen/axt_lang.glb",
+      "scale": 0.7,
+      "at": "right",
+      "pivot": [
+        0,
+        -0.5,
+        0
+      ],
+      "flip": false,
+      "euler": [
+        18,
+        90,
+        -9
+      ]
+    },
+    {
+      "key": "mace",
+      "file": "/assets/3d-quellen/streitkolben.glb",
+      "scale": 0.35,
+      "at": "right",
+      "pivot": [
+        0,
+        -0.55,
+        0
+      ],
+      "flip": false,
+      "euler": [
+        18,
+        0,
+        -9
+      ]
+    },
+    {
+      "key": "spear",
+      "file": "/assets/3d-quellen/speer.glb",
+      "scale": 0.85,
+      "at": "right",
+      "pivot": [
+        0,
+        -0.35,
+        0
+      ],
+      "flip": false,
+      "euler": [
+        18,
+        0,
+        -9
+      ]
+    },
+    {
+      "key": "staff",
+      "file": "/assets/3d-quellen/stab.glb",
+      "scale": 0.9,
+      "at": "right",
+      "pivot": [
+        0,
+        -0.1,
+        0
+      ],
+      "flip": false,
+      "euler": [
+        18,
+        0,
+        -9
+      ]
+    },
+    {
+      "key": "bow",
+      "file": "/assets/3d-quellen/bogen.glb",
+      "scale": 0.6,
+      "at": "left",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "flip": false,
+      "euler": [
+        0,
+        90,
+        0
       ]
     }
   ]

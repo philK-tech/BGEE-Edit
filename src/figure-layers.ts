@@ -65,6 +65,20 @@ export const WEAPON_LAYER: Record<number, string> = {
   23: 'flail', 24: 'dart', 25: 'axe', 26: 'staff', 27: 'crossbow', 29: 'spear', 30: 'halberd', 41: 'club',
 };
 
+/** Ersatz-Ebene für Waffenarten ohne eigenes Bild (zum Beispiel Morgenstern und Hammer sehen wie der Streitkolben aus). */
+const WEAPON_STAND_IN: Record<string, string> = { hammer: 'mace', morningstar: 'mace', flail: 'mace', club: 'mace' };
+
+/** Helmform aus dem deutschen Namen: Hörnerhelm, Topfhelm, Haube (Leder, Stoff, Kette) oder sonst der offene Helm. */
+export function helmKey(name: string): string {
+  if (/horn|hörner/i.test(name)) return 'helm';
+  if (/topf|groß|gross|great|vollhelm|kübel/i.test(name)) return 'helm_topf';
+  if (/kappe|haube|kapuze|leder|stoff|cap|coif|hood/i.test(name)) return 'helm_haube';
+  return 'helm_offen';
+}
+
+/** Schildform aus dem deutschen Namen: runde Schilde (Rundschild, Buckler) oder sonst das Wappenschild. */
+export const shieldKey = (name: string): string => (/rund|buckler|round|tartsche/i.test(name) ? 'shield_round' : 'shield');
+
 /** Wahl der Bilder aus dem Inventar. Fehlende Ebenen im Manifest werden ausgelassen. */
 export function planFigure(cre: ChrFile, manifest: SpriteManifest): FigurePlan {
   const inv = cre.getInventory();
@@ -82,7 +96,8 @@ export function planFigure(cre: ChrFile, manifest: SpriteManifest): FigurePlan {
   const add = (key: string | undefined) => {
     if (key && manifest.layers[key]) layers.push(key);
   };
-  add(item(ITEM_SLOT.SHIELD) ? 'shield' : undefined);
+  const sh = item(ITEM_SLOT.SHIELD);
+  add(sh ? shieldKey(sh.name) : undefined);
   let weapon = '';
   for (const s of [ITEM_SLOT.QUICK_WEAPON1, ITEM_SLOT.QUICK_WEAPON2, ITEM_SLOT.QUICK_WEAPON3, ITEM_SLOT.QUICK_WEAPON4]) {
     const w = item(s);
@@ -91,8 +106,9 @@ export function planFigure(cre: ChrFile, manifest: SpriteManifest): FigurePlan {
       break;
     }
   }
-  add(weapon);
-  add(item(ITEM_SLOT.HEAD) ? 'helm' : undefined);
+  add(manifest.layers[weapon] ? weapon : WEAPON_STAND_IN[weapon]);
+  const hd = item(ITEM_SLOT.HEAD);
+  add(hd ? helmKey(hd.name) : undefined);
   return { body, layers };
 }
 

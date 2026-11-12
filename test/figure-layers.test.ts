@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { armorKind, dirFromYaw8, planFigure, type SpriteManifest } from '../src/figure-layers.js';
+import { armorKind, dirFromYaw8, helmKey, planFigure, shieldKey, type SpriteManifest } from '../src/figure-layers.js';
 import { dbItems } from '../src/item-db.js';
 import { ITEM_SLOT } from '../src/schema.js';
 import type { ChrFile } from '../src/chr.js';
@@ -8,7 +8,7 @@ import type { ChrFile } from '../src/chr.js';
 const man: SpriteManifest = {
   cell: [326, 408],
   bodies: { cloth: { file: 'a' }, plate: { file: 'b' }, chain: { file: 'c' } },
-  layers: { helm: { file: 'h' }, shield: { file: 's' }, sword_large: { file: 'w' } },
+  layers: { helm: { file: 'h' }, helm_offen: { file: 'ho' }, helm_topf: { file: 'ht' }, helm_haube: { file: 'hh' }, shield: { file: 's' }, shield_round: { file: 'sr' }, sword_large: { file: 'w' }, mace: { file: 'm' } },
 };
 
 const cre = (slots: Record<number, string>, gender = 1) =>
@@ -42,7 +42,7 @@ test('Helm, Schild und Waffe werden als Ebenen gewählt, Reihenfolge Schild, Waf
   const sword = first(20);
   assert.ok(helm && shield && sword);
   const p = planFigure(cre({ [ITEM_SLOT.HEAD]: helm.code, [ITEM_SLOT.SHIELD]: shield.code, [ITEM_SLOT.QUICK_WEAPON1]: sword.code }), man);
-  assert.deepEqual(p.layers, ['shield', 'sword_large', 'helm']);
+  assert.deepEqual(p.layers, [shieldKey(shield.name), 'sword_large', helmKey(helm.name)]);
 });
 
 test('Plattenrüstung wählt die Plattenbasis, fehlende Art fällt auf die nächste vorhandene zurück', () => {
@@ -61,4 +61,18 @@ test('Frau: weiblicher Körper, sonst männlicher Ersatz', () => {
   assert.equal(planFigure(cre({}, 1), m2).body, 'cloth');
   if (plate) assert.equal(planFigure(cre({ [ITEM_SLOT.BODY]: plate.code }, 2), m2).body, 'f_plate');
   assert.equal(planFigure(cre({}, 2), man).body, 'cloth');
+});
+
+test('Helm- und Schildform aus dem Namen', () => {
+  assert.equal(helmKey('Helm mit Hörnern'), 'helm');
+  assert.equal(helmKey('Topfhelm'), 'helm_topf');
+  assert.equal(helmKey('Lederkappe'), 'helm_haube');
+  assert.equal(helmKey('Stahlhelm'), 'helm_offen');
+  assert.equal(shieldKey('Rundschild +1'), 'shield_round');
+  assert.equal(shieldKey('Großschild'), 'shield');
+});
+
+test('Waffen ohne eigenes Bild nehmen den Streitkolben als Ersatz', () => {
+  const mo = first(22);
+  if (mo) assert.deepEqual(planFigure(cre({ [ITEM_SLOT.QUICK_WEAPON1]: mo.code }), man).layers, ['mace']);
 });
