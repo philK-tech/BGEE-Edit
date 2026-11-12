@@ -5,6 +5,7 @@ Versionierung nach SemVer (N.N.N), einheitlich mit den anderen Projekten. Bis 3.
 ## 3.4.3
 
 - Sicherheitsköpfe wie in den anderen Projekten: Content-Security-Policy (nur eigene Dateien; das eingebettete Skript, Schriften und Bilder als data:-Adressen und Downloads als blob: bleiben erlaubt), X-Frame-Options, Referrer-Policy, Permissions-Policy. Programmseite und Service Worker werden nie ungeprüft aus dem Cache genommen. Im Browser gegen die gebaute Seite geprüft, ohne Verstöße.
+- `renovate.json`: Aktualisierungen der Abhängigkeiten als gesammelter Pull Request einmal im Monat, frühestens 14 Tage nach Erscheinen, nie automatisch zusammengeführt (wirkt, sobald die Renovate-App aktiviert ist).
 
 ## 3.4.2
 
