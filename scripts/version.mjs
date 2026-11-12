@@ -16,7 +16,9 @@
 // Aufruf:
 //   node scripts/version.mjs pruefe              alle Stellen gleich? Protokolleintrag vorhanden? (Exit 1 bei Abweichung)
 //   node scripts/version.mjs setze 1.6.9         schreibt die Nummer an alle Stellen
-//   node scripts/version.mjs setze patch         nächste Nummer: Patch +1, auf x.y.9 folgt x.(y+1).0
+//   node scripts/version.mjs setze patch         nächste Nummer: Patch +1, auf x.y.9 folgt x.(y+1).0, auf x.9.9 folgt (x+1).0.0
+//
+// Keine Stelle wird zweistellig (Regel aller Projekte); pruefe meldet eine Nummer wie 0.13.0 als Fehler.
 //
 // "setze" schreibt KEINEN Protokolleintrag; den schreibt ein Mensch. Danach fehlt er, und "pruefe" schlägt an,
 // bis er da ist. Die Regeln einer Fanggruppe werden selbst geprüft: ein Muster, das nichts oder mehrfach
@@ -47,6 +49,7 @@ function pruefe() {
   const fehler = [];
   const soll = paket.version;
   if (!NUMMER.test(soll || "")) fehler.push(`package.json: Version "${soll}" entspricht nicht dem Muster N.N.N ohne Zusatz.`);
+  else if (soll.split(".").some((t) => Number(t) > 9)) fehler.push(`package.json: Version "${soll}" hat eine zweistellige Stelle; auf x.y.9 folgt x.(y+1).0, auf x.9.9 folgt (x+1).0.0.`);
 
   if (existsSync(join(wurzel, "package-lock.json"))) {
     const sperre = JSON.parse(lies("package-lock.json"));
@@ -74,12 +77,13 @@ function naechste(aktuell) {
   let [a, b, c] = aktuell.split(".").map(Number);
   c += 1;
   if (c > 9) { c = 0; b += 1; }
+  if (b > 9) { b = 0; a += 1; }
   return `${a}.${b}.${c}`;
 }
 
 function setze(arg) {
   const neu = arg === "patch" ? naechste(paket.version) : arg;
-  if (!NUMMER.test(neu || "")) { console.error(`Ungültige Version "${arg}". Erwartet N.N.N oder "patch".`); process.exit(2); }
+  if (!NUMMER.test(neu || "") || neu.split(".").some((t) => Number(t) > 9)) { console.error(`Ungültige Version "${arg}". Erwartet N.N.N ohne zweistellige Stelle oder "patch".`); process.exit(2); }
   const alt = paket.version;
 
   const pj = lies("package.json").replace(/("version"\s*:\s*")[^"]+(")/, `$1${neu}$2`);

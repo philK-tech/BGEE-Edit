@@ -2,6 +2,11 @@
 
 Versionierung nach SemVer (N.N.N), einheitlich mit den anderen Projekten. Bis 3.4.1 trugen die Nummern den Zusatz -beta.
 
+## 3.4.4
+
+- Automatische Prüfung auf GitHub bei jedem Pull Request und jedem Push nach `main` (`.github/workflows/pruefen.yml`): Versionsführung, Typprüfung, Bau und alle Testdateien, die keinen Spielstand brauchen (`npm run test:ci`). Die Spielstände unter `test/fixtures/` liegen nicht im Repository; die betroffenen zwölf Testdateien nennt der Lauf als ausgelassen. Vollständig bleibt nur der lokale Lauf mit `npm test`.
+- `scripts/version.mjs` wie in den anderen Projekten: Keine Stelle der Versionsnummer wird zweistellig, auf x.9.9 folgt (x+1).0.0.
+
 ## 3.4.3
 
 - Sicherheitsköpfe wie in den anderen Projekten: Content-Security-Policy (nur eigene Dateien; das eingebettete Skript, Schriften und Bilder als data:-Adressen und Downloads als blob: bleiben erlaubt), X-Frame-Options, Referrer-Policy, Permissions-Policy. Programmseite und Service Worker werden nie ungeprüft aus dem Cache genommen. Im Browser gegen die gebaute Seite geprüft, ohne Verstöße.
