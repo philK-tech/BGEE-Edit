@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "minimumReleaseAge": "14 days",
+  "internalChecksFilter": "strict",
+  "timezone": "Europe/Berlin",
+  "schedule": ["before 6am on the first day of the month"],
+  "labels": ["abhängigkeiten"],
+  "automerge": false,
+  "packageRules": [
+    { "matchUpdateTypes": ["minor", "patch"], "groupName": "kleine Aktualisierungen" },
+    { "matchManagers": ["github-actions"], "groupName": "GitHub Actions" }
+  ]
+}

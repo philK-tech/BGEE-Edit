@@ -1,3 +1,25 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+# Sicherheitsköpfe (3.4.3). Die Seite ist eine Einzeldatei mit eingebettetem Skript, Schriften und Bildern als data:-Adressen;
+# Spielstände werden als blob: heruntergeladen. Im Browser gegen dist/index.html geprüft, ohne Verstöße.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'"
+
+# Programmseite und Service Worker immer neu prüfen, damit eine neue Fassung sofort ankommt.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
