@@ -4,7 +4,7 @@
  */
 import { h } from './dom.js';
 import type { ChrFile } from '../chr.js';
-import { dirFromYaw8, layerFile, planFigure, type LayerDef, type SpriteManifest } from '../figure-layers.js';
+import { dirFromYaw8, idleFile, layerFile, planFigure, type LayerDef, type SpriteManifest } from '../figure-layers.js';
 import { card, note } from './widgets.js';
 
 let manifestP: Promise<SpriteManifest | null> | null = null;
@@ -40,8 +40,11 @@ export function figureCard(cre: ChrFile): HTMLElement {
   let auto = false;
   let last = -1;
   let man: SpriteManifest | null = null;
-  let parts: { def: LayerDef; img: HTMLImageElement }[] = [];
-  let bodyPart: { def: LayerDef; img: HTMLImageElement } | null = null;
+  type Part = { def: LayerDef; img: HTMLImageElement; file: string; alt: (HTMLImageElement | null)[] };
+  let parts: Part[] = [];
+  let bodyPart: Part | null = null;
+  let idleN = 1;
+  let idleI = 0;
 
   const draw = () => {
     if (!ctx || !man || !bodyPart) return;
@@ -58,7 +61,8 @@ export function figureCard(cre: ChrFile): HTMLElement {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    const put = (p: { def: LayerDef; img: HTMLImageElement }) => {
+    const put = (p: Part) => {
+      const img = p.alt[idleI] ?? p.img;
       const fr = p.def.frames?.[d];
       const pl = p.def.place?.[d];
       if (fr && pl) {
@@ -67,10 +71,10 @@ export function figureCard(cre: ChrFile): HTMLElement {
         ctx.translate(dx + pl[0] * scale, dy + pl[1] * scale);
         ctx.rotate(((pl[3] ?? 0) * Math.PI) / 180);
         const k = pl[2] * scale;
-        ctx.drawImage(p.img, fr[0], fr[1], fr[2], fr[3], (-fr[2] * k) / 2, (-fr[3] * k) / 2, fr[2] * k, fr[3] * k);
+        ctx.drawImage(img, fr[0], fr[1], fr[2], fr[3], (-fr[2] * k) / 2, (-fr[3] * k) / 2, fr[2] * k, fr[3] * k);
         ctx.restore();
       } else if (!p.def.frames) {
-        ctx.drawImage(p.img, sx, sy, cw, ch, dx, dy, dw, dh);
+        ctx.drawImage(img, sx, sy, cw, ch, dx, dy, dw, dh);
       }
     };
     const behind = parts.filter((p) => p.def.behind?.includes(d));
@@ -90,13 +94,21 @@ export function figureCard(cre: ChrFile): HTMLElement {
     const bd = man.bodies[plan.body];
     if (!bd) return;
     const bi = bd.file ? await loadImage(bd.file) : null;
-    bodyPart = bi ? { def: bd, img: bi } : null;
+    idleN = man.idle && man.idle > 1 ? man.idle : 1;
+    const mk = (def: LayerDef, file: string, img: HTMLImageElement): Part => {
+      const part: Part = { def, img, file, alt: new Array(idleN).fill(null) };
+      part.alt[0] = img;
+      // Ruhebilder im Hintergrund nachladen; bis dahin gilt das erste Bild
+      for (let n = 1; n < idleN; n++) void loadImage(idleFile(file, n)).then((im) => { part.alt[n] = im; });
+      return part;
+    };
+    bodyPart = bi && bd.file ? mk(bd, bd.file, bi) : null;
     const ls = await Promise.all(plan.layers.map(async (k) => {
       const def = man!.layers[k]!;
       const f = layerFile(def, plan.body);
-      return { def, img: f ? await loadImage(f) : null };
+      return { def, f, img: f ? await loadImage(f) : null };
     }));
-    parts = ls.filter((l): l is { def: LayerDef; img: HTMLImageElement } => !!l.img);
+    parts = ls.flatMap((l) => (l.img && l.f ? [mk(l.def, l.f, l.img)] : []));
     info.textContent = bodyPart ? '' : 'Das Körperbild konnte nicht geladen werden.';
     draw();
   };
@@ -138,6 +150,14 @@ export function figureCard(cre: ChrFile): HTMLElement {
     if (auto && canvas.isConnected) {
       yaw += dt * 0.9;
       if (dirFromYaw8(yaw) !== last) draw();
+    }
+    if (idleN > 1 && canvas.isConnected && !down) {
+      // Atmen im Stand: etwa 4 Bilder pro Sekunde im Kreis
+      const i = Math.floor(now / 260) % idleN;
+      if (i !== idleI) {
+        idleI = i;
+        draw();
+      }
     }
     requestAnimationFrame(tick);
   };

@@ -1,2 +1,2 @@
 /** Versionsnummer nach SemVer mit Vorabkennung. Muss zu package.json passen (siehe test/version.test.ts). */
-export const VERSION = '3.5.0';
+export const VERSION = '3.6.0';

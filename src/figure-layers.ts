@@ -23,7 +23,12 @@ export interface LayerDef {
   behind?: number[];
 }
 
+/** Dateiname des Ruhebilds n (n ≥ 1) zu einer Bilddatei: "layer_helm_cloth.webp" → "layer_helm_cloth_i1.webp". */
+export const idleFile = (file: string, n: number): string => (n > 0 ? file.replace(/\.webp$/, `_i${n}.webp`) : file);
+
 export interface SpriteManifest {
+  /** Anzahl der Ruhebilder je Blickrichtung (Atmen im Stand); fehlt oder 1 = kein Leerlauf. */
+  idle?: number;
   /** Größe eines Feldes in Bildpunkten. */
   cell: [number, number];
   /** Körperbasen nach Rüstungsart: cloth, robe, leather, chain, plate. */

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { armorKind, dirFromYaw8, helmKey, planFigure, shieldKey, type SpriteManifest } from '../src/figure-layers.js';
+import { armorKind, dirFromYaw8, helmKey, idleFile, planFigure, shieldKey, type SpriteManifest } from '../src/figure-layers.js';
 import { dbItems } from '../src/item-db.js';
 import { ITEM_SLOT } from '../src/schema.js';
 import type { ChrFile } from '../src/chr.js';
@@ -75,4 +75,10 @@ test('Helm- und Schildform aus dem Namen', () => {
 test('Waffen ohne eigenes Bild nehmen den Streitkolben als Ersatz', () => {
   const mo = first(22);
   if (mo) assert.deepEqual(planFigure(cre({ [ITEM_SLOT.QUICK_WEAPON1]: mo.code }), man).layers, ['mace']);
+});
+
+test('Dateiname der Ruhebilder', () => {
+  assert.equal(idleFile('layer_helm_cloth.webp', 0), 'layer_helm_cloth.webp');
+  assert.equal(idleFile('layer_helm_cloth.webp', 2), 'layer_helm_cloth_i2.webp');
+  assert.equal(idleFile('body_f_plate.webp', 3), 'body_f_plate_i3.webp');
 });

@@ -27,30 +27,34 @@ const srv = http.createServer((q, r) => {
 (async () => {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const files = {};
-  for (const name of only) {
+  const F = (cfg.idle && cfg.idle.frames) || 1; // Leerlauf: Anzahl Bilder je Blickrichtung (Phase 0, 2π/F, ...)
+  for (const name of only) for (let fi = 0; fi < F; fi++) {
     const page = await browser.newPage({ viewport: { width: cfg.cell[0] * 4, height: cfg.cell[1] * 2 } });
     page.on('pageerror', (e) => console.log('Fehler:', e.message));
-    await page.addInitScript((c) => { window.CFG = c; }, { cell: cfg.cell, half: cfg.half, body: cfg.bodies[name], items: cfg.items });
+    await page.addInitScript((c) => { window.CFG = c; }, { cell: cfg.cell, half: cfg.half, body: cfg.bodies[name], items: cfg.items, pose: cfg.pose, phase: F > 1 ? (fi * 2 * Math.PI) / F : undefined });
     await page.goto('http://localhost:8783/');
     await page.waitForFunction('window.done', null, { timeout: 240000 });
     const o = await page.evaluate('window.OUT');
     for (const [k, v] of Object.entries(o)) {
-      if (k === 'combo') { fs.writeFileSync(path.join(tmp, `vorschau_${name}.png`), Buffer.from(v.split(',')[1], 'base64')); continue; }
-      const f = path.join(tmp, `${k === 'body' ? 'body' : 'layer'}_${name}_${k}.png`);
+      if (k === 'combo') { if (fi === 0) fs.writeFileSync(path.join(tmp, `vorschau_${name}.png`), Buffer.from(v.split(',')[1], 'base64')); continue; }
+      const f = path.join(tmp, `${k === 'body' ? 'body' : 'layer'}_${name}_${k}_${fi}.png`);
       fs.writeFileSync(f, Buffer.from(v.split(',')[1], 'base64'));
-      files[`${name}:${k}`] = f;
+      files[`${name}:${k}:${fi}`] = f;
     }
     await page.close();
-    console.log('gerendert:', name);
+    console.log('gerendert:', name, F > 1 ? `Bild ${fi + 1}/${F}` : '');
   }
   await browser.close(); srv.close();
   // PNG nach WebP und Manifest
   const mp = path.join(out, 'manifest.json');
   const man = fs.existsSync(mp) ? JSON.parse(fs.readFileSync(mp, 'utf8')) : { bodies: {}, layers: {} };
   man.cell = cfg.cell;
+  if (F > 1) man.idle = F; else delete man.idle;
   const jobs = [];
   for (const [id, f] of Object.entries(files)) {
-    const [name, k] = id.split(':');
+    const [name, k, fiS] = id.split(':');
+    const sfx = Number(fiS) > 0 ? `_i${fiS}` : '';
+    if (sfx) { jobs.push([f, k === 'body' ? `body_${name}${sfx}.webp` : `layer_${k}_${name}${sfx}.webp`]); continue; }
     if (k === 'body') { jobs.push([f, `body_${name}.webp`]); man.bodies[name] = { file: `body_${name}.webp` }; }
     else {
       const wf = `layer_${k}_${name}.webp`;

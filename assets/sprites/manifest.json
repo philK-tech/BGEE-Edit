@@ -104,9 +104,9 @@
   },
   "shield_round": {
    "byBody": {
-    "plate": "layer_shield_round_plate.webp",
     "cloth": "layer_shield_round_cloth.webp",
     "leather": "layer_shield_round_leather.webp",
+    "plate": "layer_shield_round_plate.webp",
     "robe": "layer_shield_round_robe.webp",
     "f_cloth": "layer_shield_round_f_cloth.webp",
     "f_leather": "layer_shield_round_f_leather.webp",
@@ -118,9 +118,9 @@
   },
   "helm_haube": {
    "byBody": {
-    "plate": "layer_helm_haube_plate.webp",
     "cloth": "layer_helm_haube_cloth.webp",
     "leather": "layer_helm_haube_leather.webp",
+    "plate": "layer_helm_haube_plate.webp",
     "robe": "layer_helm_haube_robe.webp",
     "f_cloth": "layer_helm_haube_f_cloth.webp",
     "f_leather": "layer_helm_haube_f_leather.webp",
@@ -128,20 +128,6 @@
     "f_robe": "layer_helm_haube_f_robe.webp",
     "chain": "layer_helm_haube_chain.webp",
     "f_chain": "layer_helm_haube_f_chain.webp"
-   }
-  },
-  "axe": {
-   "byBody": {
-    "plate": "layer_axe_plate.webp",
-    "cloth": "layer_axe_cloth.webp",
-    "leather": "layer_axe_leather.webp",
-    "robe": "layer_axe_robe.webp",
-    "f_cloth": "layer_axe_f_cloth.webp",
-    "f_leather": "layer_axe_f_leather.webp",
-    "f_plate": "layer_axe_f_plate.webp",
-    "f_robe": "layer_axe_f_robe.webp",
-    "chain": "layer_axe_chain.webp",
-    "f_chain": "layer_axe_f_chain.webp"
    }
   },
   "helm_offen": {
@@ -172,6 +158,34 @@
     "f_chain": "layer_helm_topf_f_chain.webp"
    }
   },
+  "axe": {
+   "byBody": {
+    "cloth": "layer_axe_cloth.webp",
+    "leather": "layer_axe_leather.webp",
+    "plate": "layer_axe_plate.webp",
+    "robe": "layer_axe_robe.webp",
+    "f_cloth": "layer_axe_f_cloth.webp",
+    "f_leather": "layer_axe_f_leather.webp",
+    "f_plate": "layer_axe_f_plate.webp",
+    "f_robe": "layer_axe_f_robe.webp",
+    "chain": "layer_axe_chain.webp",
+    "f_chain": "layer_axe_f_chain.webp"
+   }
+  },
+  "halberd": {
+   "byBody": {
+    "cloth": "layer_halberd_cloth.webp",
+    "leather": "layer_halberd_leather.webp",
+    "plate": "layer_halberd_plate.webp",
+    "robe": "layer_halberd_robe.webp",
+    "f_cloth": "layer_halberd_f_cloth.webp",
+    "f_leather": "layer_halberd_f_leather.webp",
+    "f_plate": "layer_halberd_f_plate.webp",
+    "f_robe": "layer_halberd_f_robe.webp",
+    "chain": "layer_halberd_chain.webp",
+    "f_chain": "layer_halberd_f_chain.webp"
+   }
+  },
   "mace": {
    "byBody": {
     "cloth": "layer_mace_cloth.webp",
@@ -184,34 +198,6 @@
     "f_robe": "layer_mace_f_robe.webp",
     "chain": "layer_mace_chain.webp",
     "f_chain": "layer_mace_f_chain.webp"
-   }
-  },
-  "bow": {
-   "byBody": {
-    "cloth": "layer_bow_cloth.webp",
-    "leather": "layer_bow_leather.webp",
-    "plate": "layer_bow_plate.webp",
-    "robe": "layer_bow_robe.webp",
-    "f_cloth": "layer_bow_f_cloth.webp",
-    "f_leather": "layer_bow_f_leather.webp",
-    "f_plate": "layer_bow_f_plate.webp",
-    "f_robe": "layer_bow_f_robe.webp",
-    "chain": "layer_bow_chain.webp",
-    "f_chain": "layer_bow_f_chain.webp"
-   }
-  },
-  "staff": {
-   "byBody": {
-    "cloth": "layer_staff_cloth.webp",
-    "leather": "layer_staff_leather.webp",
-    "plate": "layer_staff_plate.webp",
-    "robe": "layer_staff_robe.webp",
-    "f_cloth": "layer_staff_f_cloth.webp",
-    "f_leather": "layer_staff_f_leather.webp",
-    "f_plate": "layer_staff_f_plate.webp",
-    "f_robe": "layer_staff_f_robe.webp",
-    "chain": "layer_staff_chain.webp",
-    "f_chain": "layer_staff_f_chain.webp"
    }
   },
   "spear": {
@@ -228,23 +214,38 @@
     "f_chain": "layer_spear_f_chain.webp"
    }
   },
-  "halberd": {
+  "staff": {
    "byBody": {
-    "cloth": "layer_halberd_cloth.webp",
-    "leather": "layer_halberd_leather.webp",
-    "plate": "layer_halberd_plate.webp",
-    "robe": "layer_halberd_robe.webp",
-    "f_cloth": "layer_halberd_f_cloth.webp",
-    "f_leather": "layer_halberd_f_leather.webp",
-    "f_plate": "layer_halberd_f_plate.webp",
-    "f_robe": "layer_halberd_f_robe.webp",
-    "chain": "layer_halberd_chain.webp",
-    "f_chain": "layer_halberd_f_chain.webp"
+    "cloth": "layer_staff_cloth.webp",
+    "leather": "layer_staff_leather.webp",
+    "plate": "layer_staff_plate.webp",
+    "robe": "layer_staff_robe.webp",
+    "f_cloth": "layer_staff_f_cloth.webp",
+    "f_leather": "layer_staff_f_leather.webp",
+    "f_plate": "layer_staff_f_plate.webp",
+    "f_robe": "layer_staff_f_robe.webp",
+    "chain": "layer_staff_chain.webp",
+    "f_chain": "layer_staff_f_chain.webp"
+   }
+  },
+  "bow": {
+   "byBody": {
+    "cloth": "layer_bow_cloth.webp",
+    "leather": "layer_bow_leather.webp",
+    "plate": "layer_bow_plate.webp",
+    "robe": "layer_bow_robe.webp",
+    "f_cloth": "layer_bow_f_cloth.webp",
+    "f_leather": "layer_bow_f_leather.webp",
+    "f_plate": "layer_bow_f_plate.webp",
+    "f_robe": "layer_bow_f_robe.webp",
+    "chain": "layer_bow_chain.webp",
+    "f_chain": "layer_bow_f_chain.webp"
    }
   }
  },
  "cell": [
   352,
   440
- ]
+ ],
+ "idle": 4
 }

@@ -2,6 +2,13 @@
 
 Versionierung nach SemVer (N.N.N), einheitlich mit den anderen Projekten. Bis 3.4.1 trugen die Nummern den Zusatz -beta.
 
+## 3.6.0
+
+- Figur mit Skelett: Die Arme sind jetzt gerigged (Schulter, Ellbogen, Hand je Seite, Gewichte nach Abstand zur Armachse). Statt in der A-Pose zu stehen, hängen die Arme am Körper, die Unterarme zeigen nach vorn. Waffen stehen senkrecht in der rechten Hand, Schild und Bogen sitzen vor der linken Hand. Die Pose steht in `tools/figuren/config.json` unter `pose`.
+- Idle-Animation: Je Blickrichtung gibt es 4 Ruhebilder (Arme und Kopf bewegen sich leicht, wie beim Atmen). Die Anzeige wechselt etwa 4 Bilder pro Sekunde und lädt die Bilder 2 bis 4 im Hintergrund nach. `manifest.json` nennt die Anzahl unter `idle`; die Dateien heißen wie das erste Bild mit dem Zusatz `_i1` bis `_i3` (`idleFile` in `src/figure-layers.ts`).
+- Helm: Die Lederhaube sitzt größer und tiefer, damit die Haare nicht herausschauen.
+- Die Bilder im Ordner `assets/sprites` sind dadurch etwa viermal so groß (rund 12 MB im Repository, im Betrieb lädt der Browser nur die Dateien der gezeigten Figur).
+
 ## 3.5.0
 
 - Neue Figurenbilder: Kettenhemd-Körper für Mann und Frau (die Rüstungsart Kette hat jetzt eigene Bilder statt Platte als Ersatz).
