@@ -1,5 +1,6 @@
-// Testauswahl für die CI: Spielstände (test/fixtures/) liegen nicht im Repository, weil sie Spieldaten enthalten.
-// Läuft deshalb nur die Testdateien, die keinen Spielstand öffnen, und nennt die ausgelassenen. Lokal mit den Dateien
+// Testauswahl für die CI: Die Dateien unter test/fixtures/ liegen nicht im Repository. Läuft deshalb nur die Testdateien,
+// die nichts von dort öffnen, und nennt die ausgelassenen. Spielstände unter test/spielstaende/ liegen im Repository und
+// laufen mit (seit 3.4.5). Lokal mit den Dateien
 // bleibt `npm test` der vollständige Lauf.
 // Voraussetzung: `tsc -p .` ist gelaufen (übersetzte Tests unter .build/test/).
 import { readdirSync, readFileSync } from 'node:fs';
@@ -10,10 +11,10 @@ const mitSpielstand = quellen.filter((d) => readFileSync(`test/${d}`, 'utf8').in
 const ohne = quellen.filter((d) => !mitSpielstand.includes(d));
 
 if (!ohne.length) {
-  console.error('Keine Testdatei ohne Spielstand gefunden. Die Auswahl prüft nichts.');
+  console.error('Keine Testdatei ohne test/fixtures/ gefunden. Die Auswahl prüft nichts.');
   process.exit(1);
 }
-console.log(`Ohne Spielstand: ${ohne.length} Testdateien.`);
+console.log(`Ohne test/fixtures/: ${ohne.length} Testdateien.`);
 console.log(`Ausgelassen, brauchen test/fixtures/ (${mitSpielstand.length}): ${mitSpielstand.join(', ')}`);
 
 const dateien = ohne.map((d) => `.build/test/${d.replace(/\.ts$/, '.js')}`);

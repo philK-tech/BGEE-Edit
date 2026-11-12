@@ -2,9 +2,13 @@
 
 Versionierung nach SemVer (N.N.N), einheitlich mit den anderen Projekten. Bis 3.4.1 trugen die Nummern den Zusatz -beta.
 
+## 3.4.5
+
+- Zwei echte Spielstände (Steam Cloud) liegen jetzt als Testdateien im Repository: `test/spielstaende/nashkell-3.cloud` und `kapitel-7-start.cloud`. `test/spielstaende.test.ts` prüft je Spielstand das Einlesen (Gruppe, Charaktere, Gegenstände, Vorschaubild, Porträt), dass unverändertes Speichern Byte für Byte gleich ist, und das Ergänzen eines Gegenstands bis zum neu geschriebenen Paket. Diese Tests laufen auch in der Prüfung auf GitHub mit, weil sie nicht unter `test/fixtures/` liegen.
+
 ## 3.4.4
 
-- Automatische Prüfung auf GitHub bei jedem Pull Request und jedem Push nach `main` (`.github/workflows/pruefen.yml`): Versionsführung, Typprüfung, Bau und alle Testdateien, die keinen Spielstand brauchen (`npm run test:ci`). Die Spielstände unter `test/fixtures/` liegen nicht im Repository; die betroffenen zwölf Testdateien nennt der Lauf als ausgelassen. Vollständig bleibt nur der lokale Lauf mit `npm test`.
+- Automatische Prüfung auf GitHub bei jedem Pull Request und jedem Push nach `main` (`.github/workflows/pruefen.yml`): Versionsführung, Typprüfung, Bau und alle Testdateien, die keinen Spielstand brauchen (`npm run test:ci`). Die Spielstände unter `test/fixtures/` liegen nicht im Repository; die betroffenen zwölf Testdateien nennt der Lauf als ausgelassen (seit 3.4.5 laufen zusätzlich die Spielstände unter `test/spielstaende/` mit). Vollständig bleibt nur der lokale Lauf mit `npm test`.
 - `scripts/version.mjs` wie in den anderen Projekten: Keine Stelle der Versionsnummer wird zweistellig, auf x.9.9 folgt (x+1).0.0.
 
 ## 3.4.3
