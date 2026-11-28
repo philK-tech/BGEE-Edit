@@ -1,6 +1,6 @@
 # BG:EE Charakter- und Spielstand-Editor
 
-Version 3.0.0-beta (Änderungen in CHANGELOG.md). Browser-Editor für Baldur's Gate: Enhanced Edition und Baldur's Gate II: Enhanced Edition, auch für die klassischen Spielstände. Er läuft komplett im Browser, nichts wird hochgeladen. Gebaut wird eine Seite (`dist/index.html`) mit den Figurenbildern in `dist/sprites/`, die auf Netlify und als Home-Bildschirm-App auf dem iPad läuft. Die Oberfläche ist deutsch und für Tablet und Handy gedacht.
+Version siehe `package.json`, Änderungen in `CHANGELOG.md`. Browser-Editor für Baldur's Gate: Enhanced Edition und Baldur's Gate II: Enhanced Edition, auch für die klassischen Spielstände. Er läuft komplett im Browser, nichts wird hochgeladen. Gebaut wird eine Seite (`dist/index.html`) mit den Figurenbildern in `dist/sprites/`, die auf Netlify und als Home-Bildschirm-App auf dem iPad läuft. Die Oberfläche ist deutsch und für Tablet und Handy gedacht.
 
 Der Editor liest und schreibt Spielstände (`BALDUR.GAM` im Ordner, als ZIP oder als iCloud-Spielstand) und einzelne `.chr`-Dateien. Die Dateistruktur stammt aus EEKeeper (InfChr.h, InfCreature.h, InfGame.h) und ist nach TypeScript portiert.
 
@@ -11,7 +11,7 @@ Der Editor liest und schreibt Spielstände (`BALDUR.GAM` im Ordner, als ZIP oder
 - Inventar: Ausrüstung liegt auf der Figur, darunter Schnellplätze und Rucksack. Gegenstände suchen, hinzufügen, verschieben, Menge und Ladungen setzen
 - Gegenstände: deutsche und englische Namen, Beschreibung mit Boni und Effekten, Hinweis, wenn Klasse, Rasse oder Gesinnung den Gegenstand nicht erlauben oder es ihn im Spiel nicht gibt
 - Zauber: Zauberbuch, Memorierung, Plätze, Zauberfähigkeiten
-- Figur: drehbare Figur aus hinterlegten Bildern, Körper plus Ebenen für Rüstung, Schild, Waffe und Helm
+- Figur: drehbare Figur aus hinterlegten Bildern mit Ruhe-Animation, Körper plus Ebenen für Rüstung (Stoff, Leder, Kette, Platte, Robe), Schild, Waffe und Helm
 - Änderungsprotokoll, Rückgängig und Speichern als Spielstand oder Charakterdatei
 
 ## Datenquellen
@@ -50,6 +50,12 @@ Netlify: `netlify.toml` setzt Befehl und Ordner. Ohne Bau genügt es, den Inhalt
 Vor jedem Test eine Kopie des Spielstands sichern. Quests, Journal und Gespräche lassen sich nicht setzen. Der Editor schreibt die Datei neu, das Spiel legt Gegenstände, die der Klasse nicht erlaubt sind, beim Laden oder Aufsteigen ab.
 
 ## Lizenz und Quellen
+
+Der eigene Quellcode steht unter der MIT-Lizenz (`LICENSE`). Ausgenommen sind Teile mit eigener Lizenz oder fremden Rechten:
+
+- Die nach TypeScript portierten Dateistrukturen aus EEKeeper behalten dessen Lizenz (siehe unten).
+- Namen, Beschreibungen und Werte von Gegenständen, Zaubern und Klassen in `src/*-data.ts` stammen aus den Spieldateien von BG:EE und BG2:EE; die Rechte daran liegen bei den Rechteinhabern der Spiele.
+- Schriften unter der SIL Open Font License (`assets/fonts`).
 
 EEKeeper stammt von Shadow Keeper (Aaron O'Neil) ab und steht unter einer BSD-artigen Lizenz mit Zusatzbedingungen (COPYING im EEKeeper-Repo). Copyright-Hinweis und Credits mitführen. Formatbeschreibungen, Klassen-, Kit-, Rassen- und Gesinnungsregeln stammen aus dem IESDP (gibberlings3.github.io/iesdp). Die ID-Tabellen und der Aufbau des Statistikblocks stammen aus JSEE Keeper (github.com/bitumin/jseekeeper). Schriften: SIL Open Font License (assets/fonts).
 
