@@ -53,11 +53,11 @@ Vor jedem Test eine Kopie des Spielstands sichern. Quests, Journal und Gespräch
 
 Der eigene Quellcode steht unter der MIT-Lizenz (`LICENSE`). Ausgenommen sind Teile mit eigener Lizenz oder fremden Rechten:
 
-- Die nach TypeScript portierten Dateistrukturen aus EEKeeper behalten dessen Lizenz (siehe unten).
+- Die nach TypeScript portierten Dateistrukturen aus EEKeeper (vor allem `src/schema.ts`, `src/chr.ts`, `src/game.ts`) stehen unter der BSD-3-Clause-Lizenz von EEKeeper, Copyright (c) 2013 the EEKeeper Project. Der vollständige Text liegt in `LICENSE-EEKeeper.txt` und steht auch als Kommentar in der gebauten Seite.
 - Namen, Beschreibungen und Werte von Gegenständen, Zaubern und Klassen in `src/*-data.ts` stammen aus den Spieldateien von BG:EE und BG2:EE; die Rechte daran liegen bei den Rechteinhabern der Spiele.
 - Schriften unter der SIL Open Font License (`assets/fonts`).
 
-EEKeeper stammt von Shadow Keeper (Aaron O'Neil) ab und steht unter einer BSD-artigen Lizenz mit Zusatzbedingungen (COPYING im EEKeeper-Repo). Copyright-Hinweis und Credits mitführen. Formatbeschreibungen, Klassen-, Kit-, Rassen- und Gesinnungsregeln stammen aus dem IESDP (gibberlings3.github.io/iesdp). Die ID-Tabellen und der Aufbau des Statistikblocks stammen aus JSEE Keeper (github.com/bitumin/jseekeeper). Schriften: SIL Open Font License (assets/fonts).
+EEKeeper stammt von Shadow Keeper (Copyright (C) 2000 Aaron O'Neil) ab. Die Qt-Oberfläche von EEKeeper ist nicht übernommen. Formatbeschreibungen, Klassen-, Kit-, Rassen- und Gesinnungsregeln stammen aus dem IESDP (gibberlings3.github.io/iesdp). Die ID-Tabellen und der Aufbau des Statistikblocks stammen aus JSEE Keeper (github.com/bitumin/jseekeeper). Schriften: SIL Open Font License (assets/fonts).
 
 ## Spiel-Sprites (optional)
 
