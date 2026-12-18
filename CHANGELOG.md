@@ -2,6 +2,11 @@
 
 Versionierung nach SemVer (N.N.N), einheitlich mit den anderen Projekten. Bis 3.4.1 trugen die Nummern den Zusatz -beta.
 
+## 3.7.1
+
+- Die App läuft jetzt auf GitHub Pages (philk-tech.github.io/BGEE-Edit) statt auf Netlify. Neuer Workflow `veroeffentlichen.yml` prüft, baut und veröffentlicht bei jedem Push nach `main`; `netlify.toml` ist entfernt.
+- Content-Security-Policy und Referrer-Regel stehen jetzt als `meta` in der Seite, weil GitHub Pages keine eigenen Kopfzeilen setzt. Einbetten in fremde Seiten (frame-ancestors, X-Frame-Options) lässt sich so nicht mehr sperren.
+
 ## 3.7.0
 
 - Neu: Karte „Spielvariablen“ in der Gruppenansicht. Sie listet alle globalen Variablen aus BALDUR.GAM mit Suche und dem Filter „nur ungleich 0“ und lässt ihre Werte ändern. Vorbild ist der Reiter „Global Vars“ in Shadow Keeper.

@@ -1,10 +1,10 @@
 # BG:EE Charakter- und Spielstand-Editor
 
-**▶ Editor öffnen: [bgeeedit.netlify.app](https://bgeeedit.netlify.app)**
+**▶ Editor öffnen: [philk-tech.github.io/BGEE-Edit](https://philk-tech.github.io/BGEE-Edit/)**
 
-GitHub zeigt hier nur den Quelltext. Die App läuft auf Netlify. Jeder Merge nach `main` wird dort automatisch gebaut und veröffentlicht.
+Die App läuft auf GitHub Pages. Jeder Merge nach `main` wird vom Workflow `.github/workflows/veroeffentlichen.yml` geprüft, gebaut und veröffentlicht.
 
-Aktuelle Version steht in `package.json` (Änderungen in CHANGELOG.md). Browser-Editor für Baldur's Gate: Enhanced Edition und Baldur's Gate II: Enhanced Edition, auch für die klassischen Spielstände. Er läuft komplett im Browser, nichts wird hochgeladen. Gebaut wird eine Seite (`dist/index.html`) mit den Figurenbildern in `dist/sprites/`, die auf Netlify und als Home-Bildschirm-App auf dem iPad läuft. Die Oberfläche ist deutsch und für Tablet und Handy gedacht.
+Aktuelle Version steht in `package.json` (Änderungen in CHANGELOG.md). Browser-Editor für Baldur's Gate: Enhanced Edition und Baldur's Gate II: Enhanced Edition, auch für die klassischen Spielstände. Er läuft komplett im Browser, nichts wird hochgeladen. Gebaut wird eine Seite (`dist/index.html`) mit den Figurenbildern in `dist/sprites/`, die auf GitHub Pages und als Home-Bildschirm-App auf dem iPad läuft. Die Oberfläche ist deutsch und für Tablet und Handy gedacht.
 
 Der Editor liest und schreibt Spielstände (`BALDUR.GAM` im Ordner, als ZIP oder als iCloud-Spielstand) und einzelne `.chr`-Dateien. Die Dateistruktur stammt aus EEKeeper (InfChr.h, InfCreature.h, InfGame.h) und ist nach TypeScript portiert.
 
@@ -50,7 +50,7 @@ Die Gegenstands- und Zauberwerte stammen aus den Spieldateien (KEY, BIF, TLK, IT
     npm run build    # baut dist/index.html
     npm run smoke    # Rauchtest der Oberfläche
 
-Netlify: `netlify.toml` setzt Befehl und Ordner. Ohne Bau genügt es, den Inhalt von `dist/` hochzuladen. Safari auf dem iPad öffnet lokale HTML-Dateien nicht mit Skript, dafür braucht es eine Webadresse.
+GitHub Pages: In den Einstellungen des Repositorys unter Pages muss als Quelle „GitHub Actions“ stehen. Die Sicherheitsregeln (Content-Security-Policy, Referrer) stehen als `meta` in `index.template.html`, weil Pages keine eigenen Kopfzeilen setzen kann. Ohne Bau genügt es, den Inhalt von `dist/` auf einen beliebigen Webserver zu legen. Safari auf dem iPad öffnet lokale HTML-Dateien nicht mit Skript, dafür braucht es eine Webadresse.
 
 ## Hinweise
 

@@ -1,6 +1,6 @@
 {
   "name": "bg-ee-editor",
-  "version": "3.7.0",
+  "version": "3.7.1",
   "private": true,
   "description": "Browser-Editor für Baldur's Gate EE Charaktere und Spielstände",
   "type": "module",
