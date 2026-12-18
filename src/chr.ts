@@ -39,6 +39,24 @@ export interface RawEffect {
   flags: number;
 }
 
+/** Ein Effekt auf dem Charakter, für die Effektliste (Felder der eingebetteten EFF-V2-Struktur). */
+export interface EffectEntry {
+  /** Position in der Effektliste der Datei. */
+  index: number;
+  opcode: number;
+  target: number;
+  power: number;
+  param1: number;
+  param2: number;
+  /** Timing-Modus (0 = begrenzt, 1 = dauerhaft, 2 = solange getragen, 9 = dauerhaft nach Tod ...). */
+  timing: number;
+  duration: number;
+  /** Zugehörige Ressource, z. B. ein Zauber oder Bild (8 Zeichen, leer wenn keine). */
+  resource: string;
+  /** Quelle (Gegenstand oder Zauber, der den Effekt gesetzt hat). */
+  source: string;
+}
+
 export interface KnownSpell {
   resref: string;
   level: number; // 0-basiert: 0 = Grad 1
@@ -91,7 +109,7 @@ const EFFECT_PROFICIENCY = 0xe9;
 const DUALCLASS_FLAGS = 0x000001f8;
 
 // Lage der Felder innerhalb eines eingebetteten V2-Effekts (264 Bytes).
-const EFF = { type: 0x08, target: 0x0c, np1: 0x14, np2: 0x18, flags: 0x1c, prob1: 0x24, parent: 0x8c } as const;
+const EFF = { type: 0x08, target: 0x0c, power: 0x10, np1: 0x14, np2: 0x18, flags: 0x1c, duration: 0x20, prob1: 0x24, resource: 0x28, parent: 0x8c } as const;
 
 /** Effekt-Opcodes, die beim Speichern entfernt werden: Gift, Verlangsamung, Betäubung. */
 const EFFECT_HARMFUL = new Set([25, 40, 45]);
@@ -666,6 +684,45 @@ export class ChrFile {
         flags: v.getUint32(0x1c, true),
       };
     });
+  }
+
+  /** Alle Effekte mit den Feldern, die Shadow Keeper im Reiter „Affects“ zeigt. */
+  listEffects(): EffectEntry[] {
+    const text = (raw: Uint8Array, at: number) => {
+      let out = '';
+      for (let i = 0; i < 8; i++) {
+        const b = raw[at + i]!;
+        if (!b) break;
+        out += String.fromCharCode(b);
+      }
+      return out.trim().toUpperCase();
+    };
+    return this.loadSections().effects.map((raw, index) => {
+      const v = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
+      return {
+        index,
+        opcode: v.getUint32(EFF.type, true),
+        target: v.getUint32(EFF.target, true),
+        power: v.getUint32(EFF.power, true),
+        param1: v.getInt32(EFF.np1, true),
+        param2: v.getInt32(EFF.np2, true),
+        timing: v.getUint32(EFF.flags, true) & 0xff,
+        duration: v.getUint32(EFF.duration, true),
+        resource: text(raw, EFF.resource),
+        source: text(raw, EFF.parent),
+      };
+    });
+  }
+
+  /** Entfernt die Effekte an den angegebenen Positionen (aus listEffects). Gibt die Zahl der entfernten zurück. */
+  removeEffects(indices: Iterable<number>): number {
+    const s = this.loadSections();
+    const drop = new Set([...indices].filter((i) => Number.isInteger(i) && i >= 0 && i < s.effects.length));
+    if (!drop.size) return 0;
+    s.effects = s.effects.filter((_, i) => !drop.has(i));
+    this.structureDirty = true;
+    this.edited = true;
+    return drop.size;
   }
 
   /** Bekannte Zauber (Zauberbuch) in Dateireihenfolge. */

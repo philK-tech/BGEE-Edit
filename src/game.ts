@@ -56,6 +56,17 @@ const CHARINFO = {
   stats: 0xe4,
 } as const;
 
+/** Datensatz einer globalen Variablen (INF_GAME_GLOBAL): Name 32 Bytes, Wert (i32) bei +0x28. */
+const GLOBAL_SIZE = 0x54;
+const GLOBAL_VALUE = 0x28;
+
+export interface GlobalVar {
+  /** Position in der Variablentabelle. */
+  index: number;
+  name: string;
+  value: number;
+}
+
 /** Höchstzahl der Gruppenmitglieder. */
 export const PARTY_MAX = 6;
 
@@ -480,14 +491,39 @@ export class GameFile {
     }
   }
 
+  /**
+   * Alle globalen Variablen in Dateireihenfolge (Datensätze zu 84 Bytes: Name 32 Bytes, Wert bei +0x28).
+   * Shadow Keeper zeigt sie im Reiter „Global Vars“. Liegt die Tabelle nicht vollständig in der Datei, ist die Liste leer.
+   */
+  getGlobals(): GlobalVar[] {
+    const off = this.dv.getUint32(GAME.globalsOffset, true);
+    const n = this.dv.getUint32(GAME.globalsCount, true);
+    if (!n || off < GAME.headerSize || off + n * GLOBAL_SIZE > this.bytes.length) return [];
+    const out: GlobalVar[] = [];
+    for (let i = 0; i < n; i++) {
+      const o = off + i * GLOBAL_SIZE;
+      out.push({ index: i, name: this.readLatin1(o, 32), value: this.dv.getInt32(o + GLOBAL_VALUE, true) });
+    }
+    return out;
+  }
+
+  /** Setzt den Wert der Variablen an Position index (aus getGlobals). Die Dateigröße bleibt gleich. */
+  setGlobalAt(index: number, value: number): void {
+    const off = this.dv.getUint32(GAME.globalsOffset, true);
+    const n = this.dv.getUint32(GAME.globalsCount, true);
+    if (!Number.isInteger(index) || index < 0 || index >= n || off + n * GLOBAL_SIZE > this.bytes.length) throw new RangeError(`Keine Variable an Position ${index}`);
+    const v = Math.max(-0x80000000, Math.min(0x7fffffff, Math.trunc(value)));
+    this.dv.setInt32(off + index * GLOBAL_SIZE + GLOBAL_VALUE, v, true);
+  }
+
   /** Ändert den Wert einer vorhandenen globalen Variablen. false, wenn es sie nicht gibt. */
   setGlobal(name: string, value: number): boolean {
     const off = this.dv.getUint32(GAME.globalsOffset, true);
     const n = this.dv.getUint32(GAME.globalsCount, true);
     for (let i = 0; i < n; i++) {
-      const o = off + i * 0x54;
+      const o = off + i * GLOBAL_SIZE;
       if (this.readLatin1(o, 32).toUpperCase() === name.toUpperCase()) {
-        this.dv.setInt32(o + 0x28, value, true);
+        this.dv.setInt32(o + GLOBAL_VALUE, value, true);
         return true;
       }
     }
@@ -498,8 +534,8 @@ export class GameFile {
     const off = this.dv.getUint32(GAME.globalsOffset, true);
     const n = this.dv.getUint32(GAME.globalsCount, true);
     for (let i = 0; i < n; i++) {
-      const o = off + i * 0x54;
-      if (this.readLatin1(o, 32).toUpperCase() === name.toUpperCase()) return this.dv.getInt32(o + 0x28, true);
+      const o = off + i * GLOBAL_SIZE;
+      if (this.readLatin1(o, 32).toUpperCase() === name.toUpperCase()) return this.dv.getInt32(o + GLOBAL_VALUE, true);
     }
     return undefined;
   }

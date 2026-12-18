@@ -12,6 +12,8 @@ Der Editor liest und schreibt Spielstände (`BALDUR.GAM` im Ordner, als ZIP oder
 - Gegenstände: deutsche und englische Namen, Beschreibung mit Boni und Effekten, Hinweis, wenn Klasse, Rasse oder Gesinnung den Gegenstand nicht erlauben oder es ihn im Spiel nicht gibt
 - Zauber: Zauberbuch, Memorierung, Plätze, Zauberfähigkeiten
 - Figur: drehbare Figur aus hinterlegten Bildern, Körper plus Ebenen für Rüstung, Schild, Waffe und Helm
+- Spielvariablen: alle globalen Variablen des Spielstands suchen und ändern
+- Effekte: Effekte auf dem Charakter ansehen und einzelne entfernen (nicht die von getragenen Gegenständen oder Skripten)
 - Änderungsprotokoll, Rückgängig und Speichern als Spielstand oder Charakterdatei
 
 ## Datenquellen
@@ -30,6 +32,7 @@ Die Gegenstands- und Zauberwerte stammen aus den Spieldateien (KEY, BIF, TLK, IT
 - `src/schema.ts`, `src/chr.ts`, `src/game.ts`, `src/archive.ts`: Dateiformate lesen und schreiben, bei Inventaränderung mit neu berechneten Offsets
 - `src/app.ts`: Arbeitsbereich mit Gruppenleiste, Reitern und Fußleiste
 - `src/ui/`: Bausteine (`dom`, `state`, `widgets`, `inventory`, `spells`, `tabs`, `party-views`, `icons`, `bmp`)
+- `src/ui/advanced.ts`, `src/effect-names.ts`: Spielvariablen und Effektliste nach dem Vorbild von Shadow Keeper
 - `src/equipment.ts`: Wirkung der Ausrüstung auf Rüstungsklasse, Widerstände und Werte
 - `src/figure-layers.ts`, `src/ui/figure-sprites.ts`: Figur aus Bildern, `assets/sprites/`: Bilder und Anleitung, `tools/figuren/`: Bilder aus den 3D-Modellen rendern, `tools/sprites_bauen.py`: Raster zuschneiden
 - `assets/icons/`: Gegenstandssymbole, `assets/app/`: App-Symbole und das Bild der Figur, `assets/PROMPTS.md`: Vorlagen für weitere Bilder
@@ -51,7 +54,7 @@ Vor jedem Test eine Kopie des Spielstands sichern. Quests, Journal und Gespräch
 
 ## Lizenz und Quellen
 
-EEKeeper stammt von Shadow Keeper (Aaron O'Neil) ab und steht unter einer BSD-artigen Lizenz mit Zusatzbedingungen (COPYING im EEKeeper-Repo). Copyright-Hinweis und Credits mitführen. Formatbeschreibungen, Klassen-, Kit-, Rassen- und Gesinnungsregeln stammen aus dem IESDP (gibberlings3.github.io/iesdp). Die ID-Tabellen und der Aufbau des Statistikblocks stammen aus JSEE Keeper (github.com/bitumin/jseekeeper). Schriften: SIL Open Font License (assets/fonts).
+EEKeeper stammt von Shadow Keeper (Aaron O'Neil) ab und steht unter einer BSD-artigen Lizenz mit Zusatzbedingungen (COPYING im EEKeeper-Repo). Copyright-Hinweis und Credits mitführen; sie stehen auf dem Startbildschirm (Karte „Grundlagen und Dank“). Formatbeschreibungen, Klassen-, Kit-, Rassen- und Gesinnungsregeln stammen aus dem IESDP (gibberlings3.github.io/iesdp). Die ID-Tabellen und der Aufbau des Statistikblocks stammen aus JSEE Keeper (github.com/bitumin/jseekeeper). Schriften: SIL Open Font License (assets/fonts).
 
 ## Figur
 
