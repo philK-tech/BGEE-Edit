@@ -19,6 +19,7 @@ import { nextLevelXp, raceMax } from '../progression.js';
 import { PART_CLASSES, applyChoice, choiceOf, partClass, profLimit, resolveChoice, type ClassChoice } from '../class-edit.js';
 import { dexAcAdjust } from '../equipment.js';
 import { figureCard } from './figure-sprites.js';
+import { effectsCard } from './advanced.js';
 
 const DEATH_LABEL = { stone: 'versteinert', frozen: 'gefroren', exploded: 'explodiert', burned: 'verbrannt', acid: 'zersetzt', dead: 'tot' } as const;
 const key = (v: ViewChar, what: string) => `${v.title}: ${what}`;
@@ -516,6 +517,7 @@ export function statsTab(v: ViewChar, game: GameFile | null): HTMLElement {
       ),
       rulesBox(),
     ),
+    effectsCard(v),
     st && (st.killsTotal || st.hoursInParty)
       ? card('Statistik', h('p', { class: 'note' }, `${st.killsTotal} Gegner besiegt (${st.killsXpTotal} EP insgesamt), ${st.killsChapter} im aktuellen Kapitel, ${st.hoursInParty.toFixed(0)} Stunden in der Gruppe.`))
       : null,

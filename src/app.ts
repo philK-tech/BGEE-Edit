@@ -14,6 +14,7 @@ import { card, note, stepper } from './ui/widgets.js';
 import { inventoryPanel } from './ui/inventory.js';
 import { overviewTab, profsTab, statsTab } from './ui/tabs.js';
 import { spellsTab } from './ui/spells.js';
+import { globalsCard } from './ui/advanced.js';
 
 /** Reiter: Kennung, Beschriftung, neues Symbol (falls vorhanden), bisheriges Symbol als Ersatz. */
 const TABS: [TabId, string, string, string][] = [
@@ -152,6 +153,13 @@ function startScreen(): HTMLElement {
       h('h3', {}, icon('warning'), 'Vorher sichern'),
       h('p', {}, 'Nutzung auf eigene Gefahr. Die bearbeitete Datei bekommt den Zusatz „-bearbeitet“ und überschreibt das Original nicht. Trotzdem: eine Kopie des Spielstands aufheben.'),
     ),
+    h(
+      'section',
+      { class: 'card credits' },
+      h('h3', {}, 'Grundlagen und Dank'),
+      h('p', { class: 'note' }, 'Shadow Keeper © 2000 Aaron O’Neil. Alle Rechte vorbehalten. Die Dateistrukturen dieses Editors stammen aus EEKeeper, einer Weiterentwicklung von Shadow Keeper, und sind nach TypeScript übertragen. Weitere Grundlagen: IESDP (Gibberlings3) für Dateiformate und Regeln, JSEE Keeper für ID-Tabellen und den Statistikblock, Haeravon (GameFAQs) für Zauberbewertungen und Hinweise zu Gegenständen.'),
+      h('p', { class: 'note' }, 'Inoffizieller Editor, nicht von Beamdog oder Wizards of the Coast. Baldur’s Gate ist eine Marke von Wizards of the Coast.'),
+    ),
   );
 }
 
@@ -264,6 +272,7 @@ function gamePanel(): HTMLElement {
     partyCard(g),
     partyItemsCard(g, (c) => openMember(c, 'items')),
     placeCard(g),
+    globalsCard(g),
     card(
       'Über diesen Spielstand',
       h(

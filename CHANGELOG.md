@@ -2,6 +2,12 @@
 
 Versionierung nach SemVer (N.N.N), einheitlich mit den anderen Projekten. Bis 3.4.1 trugen die Nummern den Zusatz -beta.
 
+## 3.7.0
+
+- Neu: Karte „Spielvariablen“ in der Gruppenansicht. Sie listet alle globalen Variablen aus BALDUR.GAM mit Suche und dem Filter „nur ungleich 0“ und lässt ihre Werte ändern. Vorbild ist der Reiter „Global Vars“ in Shadow Keeper.
+- Neu: Karte „Effekte“ im Reiter „Werte“. Sie zeigt die Effekte auf dem Charakter mit deutschem Namen, Dauer und Quelle und lässt einzelne entfernen. Effekte getragener Gegenstände und die Waffenfertigkeiten bleiben dort unangetastet. Vorbild ist der Reiter „Affects“ in Shadow Keeper.
+- Auf dem Startbildschirm stehen jetzt der Copyright-Hinweis von Shadow Keeper (Aaron O’Neil) und die übrigen Grundlagen, wie es die Lizenz von Shadow Keeper und EEKeeper verlangt.
+
 ## 3.6.1
 
 - Fehler behoben: Die Animation der Figur lief nach dem Verlassen der Karte weiter, und jeder Wechsel von Figur oder Reiter startete eine weitere Schleife. Auf dem iPad kostete das mit der Zeit Akku und Rechenzeit. Jetzt endet die Schleife, sobald die Karte entfernt ist.
