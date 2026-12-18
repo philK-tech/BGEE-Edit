@@ -1,5 +1,9 @@
 # BG:EE Charakter- und Spielstand-Editor
 
+**▶ Editor öffnen: [bgeeedit.netlify.app](https://bgeeedit.netlify.app)**
+
+GitHub zeigt hier nur den Quelltext. Die App läuft auf Netlify. Jeder Merge nach `main` wird dort automatisch gebaut und veröffentlicht.
+
 Aktuelle Version steht in `package.json` (Änderungen in CHANGELOG.md). Browser-Editor für Baldur's Gate: Enhanced Edition und Baldur's Gate II: Enhanced Edition, auch für die klassischen Spielstände. Er läuft komplett im Browser, nichts wird hochgeladen. Gebaut wird eine Seite (`dist/index.html`) mit den Figurenbildern in `dist/sprites/`, die auf Netlify und als Home-Bildschirm-App auf dem iPad läuft. Die Oberfläche ist deutsch und für Tablet und Handy gedacht.
 
 Der Editor liest und schreibt Spielstände (`BALDUR.GAM` im Ordner, als ZIP oder als iCloud-Spielstand) und einzelne `.chr`-Dateien. Die Dateistruktur stammt aus EEKeeper (InfChr.h, InfCreature.h, InfGame.h) und ist nach TypeScript portiert.
