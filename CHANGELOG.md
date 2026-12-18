@@ -2,6 +2,14 @@
 
 Versionierung nach SemVer (N.N.N), einheitlich mit den anderen Projekten. Bis 3.4.1 trugen die Nummern den Zusatz -beta.
 
+## 3.6.1
+
+- Fehler behoben: Die Animation der Figur lief nach dem Verlassen der Karte weiter, und jeder Wechsel von Figur oder Reiter startete eine weitere Schleife. Auf dem iPad kostete das mit der Zeit Akku und Rechenzeit. Jetzt endet die Schleife, sobald die Karte entfernt ist.
+- Die Figur wird in der tatsächlichen Größe mal Pixeldichte gezeichnet und ist dadurch auf Retina-Bildschirmen scharf (vorher fest 340 × 391 Pixel, gestreckt und pixelig).
+- Bei „Bewegung reduzieren“ in den Systemeinstellungen steht die Figur still; die Ruhebilder werden dann auch nicht geladen.
+- Der Service Worker speichert nur noch erfolgreiche Antworten, damit offline keine Fehlerseite hängen bleibt.
+- README aktualisiert (Versionsangabe, Abschnitt zur Figur statt der entfernten Sprite-Pakete).
+
 ## 3.6.0
 
 - Figur mit Skelett: Die Arme sind jetzt gerigged (Schulter, Ellbogen, Hand je Seite, Gewichte nach Abstand zur Armachse). Statt in der A-Pose zu stehen, hängen die Arme am Körper, die Unterarme zeigen nach vorn. Waffen stehen senkrecht in der rechten Hand, Schild und Bogen sitzen vor der linken Hand. Die Pose steht in `tools/figuren/config.json` unter `pose`.

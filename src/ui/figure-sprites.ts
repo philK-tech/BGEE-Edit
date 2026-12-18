@@ -8,6 +8,9 @@ import { dirFromYaw8, idleFile, layerFile, planFigure, type LayerDef, type Sprit
 import { card, note } from './widgets.js';
 
 let manifestP: Promise<SpriteManifest | null> | null = null;
+
+/** Systemeinstellung „Bewegung reduzieren“: dann keine Ruheanimation, nur das erste Bild. */
+const reducedMotion = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
 const images = new Map<string, Promise<HTMLImageElement | null>>();
 
 function loadManifest(): Promise<SpriteManifest | null> {
@@ -45,6 +48,19 @@ export function figureCard(cre: ChrFile): HTMLElement {
   let bodyPart: Part | null = null;
   let idleN = 1;
   let idleI = 0;
+
+  // Zeichenfläche in der tatsächlichen Größe mal Pixeldichte, damit die Figur auf Retina-Bildschirmen scharf bleibt.
+  const fit = () => {
+    const r = window.devicePixelRatio || 1;
+    const w = Math.round(canvas.clientWidth * r);
+    const hh = Math.round(canvas.clientHeight * r);
+    if (w > 0 && hh > 0 && (w !== canvas.width || hh !== canvas.height)) {
+      canvas.width = w;
+      canvas.height = hh;
+      draw();
+    }
+  };
+  if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(canvas);
 
   const draw = () => {
     if (!ctx || !man || !bodyPart) return;
@@ -98,8 +114,8 @@ export function figureCard(cre: ChrFile): HTMLElement {
     const mk = (def: LayerDef, file: string, img: HTMLImageElement): Part => {
       const part: Part = { def, img, file, alt: new Array(idleN).fill(null) };
       part.alt[0] = img;
-      // Ruhebilder im Hintergrund nachladen; bis dahin gilt das erste Bild
-      for (let n = 1; n < idleN; n++) void loadImage(idleFile(file, n)).then((im) => { part.alt[n] = im; });
+      // Ruhebilder im Hintergrund nachladen; bis dahin gilt das erste Bild. Bei „Bewegung reduzieren“ nicht nötig.
+      if (!reducedMotion?.matches) for (let n = 1; n < idleN; n++) void loadImage(idleFile(file, n)).then((im) => { part.alt[n] = im; });
       return part;
     };
     bodyPart = bi && bd.file ? mk(bd, bd.file, bi) : null;
@@ -142,18 +158,26 @@ export function figureCard(cre: ChrFile): HTMLElement {
   }, 'Drehen');
   const front = h('button', { type: 'button', class: 'btn small', onclick: () => { yaw = 0; auto = false; spin.textContent = 'Drehen'; draw(); } }, 'Von vorn');
 
-  let lastT = performance.now();
+  const born = performance.now();
+  let lastT = born;
+  let shown = false;
   const tick = (now: number) => {
-    if (!canvas.isConnected && now - lastT > 2000 && last >= 0) return; // Karte wurde entfernt
+    // Karte wurde entfernt (oder nie eingehängt): Schleife beenden, sonst läuft bei jedem Neuaufbau eine weitere mit.
+    if (canvas.isConnected) {
+      if (!shown) {
+        shown = true;
+        fit();
+      }
+    } else if (shown || now - born > 2000) return;
     const dt = Math.min(0.1, (now - lastT) / 1000);
     lastT = now;
-    if (auto && canvas.isConnected) {
+    if (auto && shown) {
       yaw += dt * 0.9;
       if (dirFromYaw8(yaw) !== last) draw();
     }
-    if (idleN > 1 && canvas.isConnected && !down) {
-      // Atmen im Stand: etwa 4 Bilder pro Sekunde im Kreis
-      const i = Math.floor(now / 260) % idleN;
+    if (idleN > 1 && shown && !down) {
+      // Atmen im Stand: etwa 4 Bilder pro Sekunde im Kreis, bei „Bewegung reduzieren“ nur das erste Bild
+      const i = reducedMotion?.matches ? 0 : Math.floor(now / 260) % idleN;
       if (i !== idleI) {
         idleI = i;
         draw();

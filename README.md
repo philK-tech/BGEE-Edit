@@ -1,6 +1,6 @@
 # BG:EE Charakter- und Spielstand-Editor
 
-Version 3.0.0-beta (Änderungen in CHANGELOG.md). Browser-Editor für Baldur's Gate: Enhanced Edition und Baldur's Gate II: Enhanced Edition, auch für die klassischen Spielstände. Er läuft komplett im Browser, nichts wird hochgeladen. Gebaut wird eine Seite (`dist/index.html`) mit den Figurenbildern in `dist/sprites/`, die auf Netlify und als Home-Bildschirm-App auf dem iPad läuft. Die Oberfläche ist deutsch und für Tablet und Handy gedacht.
+Aktuelle Version steht in `package.json` (Änderungen in CHANGELOG.md). Browser-Editor für Baldur's Gate: Enhanced Edition und Baldur's Gate II: Enhanced Edition, auch für die klassischen Spielstände. Er läuft komplett im Browser, nichts wird hochgeladen. Gebaut wird eine Seite (`dist/index.html`) mit den Figurenbildern in `dist/sprites/`, die auf Netlify und als Home-Bildschirm-App auf dem iPad läuft. Die Oberfläche ist deutsch und für Tablet und Handy gedacht.
 
 Der Editor liest und schreibt Spielstände (`BALDUR.GAM` im Ordner, als ZIP oder als iCloud-Spielstand) und einzelne `.chr`-Dateien. Die Dateistruktur stammt aus EEKeeper (InfChr.h, InfCreature.h, InfGame.h) und ist nach TypeScript portiert.
 
@@ -31,7 +31,7 @@ Die Gegenstands- und Zauberwerte stammen aus den Spieldateien (KEY, BIF, TLK, IT
 - `src/app.ts`: Arbeitsbereich mit Gruppenleiste, Reitern und Fußleiste
 - `src/ui/`: Bausteine (`dom`, `state`, `widgets`, `inventory`, `spells`, `tabs`, `party-views`, `icons`, `bmp`)
 - `src/equipment.ts`: Wirkung der Ausrüstung auf Rüstungsklasse, Widerstände und Werte
-- `src/figure-layers.ts`, `src/ui/figure-sprites.ts`: Figur aus Bildern, `assets/sprites/`: Bilder und Anleitung, `tools/sprites_bauen.py`: Bilder bauen
+- `src/figure-layers.ts`, `src/ui/figure-sprites.ts`: Figur aus Bildern, `assets/sprites/`: Bilder und Anleitung, `tools/figuren/`: Bilder aus den 3D-Modellen rendern, `tools/sprites_bauen.py`: Raster zuschneiden
 - `assets/icons/`: Gegenstandssymbole, `assets/app/`: App-Symbole und das Bild der Figur, `assets/PROMPTS.md`: Vorlagen für weitere Bilder
 - `tools/`: Auslesen der Spieldateien (`items_exportieren.py`, `zauber_exportieren.py`, `klassen_exportieren.py`, `build_item_db.py`, `build_spell_db.py`, `build_class_db.py`), Symbole schneiden (`slice_*.py`), Testspielstand (`make-act5.mjs`)
 - `test/`: Tests gegen echte Spielstände (klassisch, Steam, iPad) und Rauchtest der Oberfläche in jsdom
@@ -53,10 +53,6 @@ Vor jedem Test eine Kopie des Spielstands sichern. Quests, Journal und Gespräch
 
 EEKeeper stammt von Shadow Keeper (Aaron O'Neil) ab und steht unter einer BSD-artigen Lizenz mit Zusatzbedingungen (COPYING im EEKeeper-Repo). Copyright-Hinweis und Credits mitführen. Formatbeschreibungen, Klassen-, Kit-, Rassen- und Gesinnungsregeln stammen aus dem IESDP (gibberlings3.github.io/iesdp). Die ID-Tabellen und der Aufbau des Statistikblocks stammen aus JSEE Keeper (github.com/bitumin/jseekeeper). Schriften: SIL Open Font License (assets/fonts).
 
-## Spiel-Sprites (optional)
+## Figur
 
-Die Karte „Figur“ kann die Figur im Stil der Spielgrafik zeigen. Die Bilder liegen nicht im Editor, du erzeugst sie aus deiner eigenen Installation:
-
-    python3 tools/sprites_exportieren.py "<Spielordner>" ~/Downloads/bg-sprites.bgpack
-
-Die Datei im Editor über „Sprite-Paket laden“ öffnen. Sie bleibt im Browser (IndexedDB) und wird nicht hochgeladen.
+Die Karte „Figur“ zeigt einen Körper je Rüstungsart mit Ebenen für Schild, Waffe und Helm, drehbar in 8 Richtungen, mit einer kurzen Ruheanimation (aus, wenn im System „Bewegung reduzieren“ eingestellt ist). Die Bilder liegen fertig in `assets/sprites/` und werden beim Bauen nach `dist/sprites/` kopiert. Erzeugt werden sie mit `tools/figuren/` aus den 3D-Modellen in `assets/3d-quellen/`; Pose und Platzierung stehen in `tools/figuren/config.json`.
